@@ -1,0 +1,3827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norivelle — บริการเช่าและขายไอดี</title>
+
+  <!-- โหลดฟอนต์ภาษาไทยสไตล์น่ารักมินิมอล: Mali (หัวข้อ/แบรนด์) และ Prompt (เนื้อหาอ่านง่าย) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- โหลด Tailwind CSS สำหรับจัดการ Layout และ Responsive Design -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ตั้งค่าสีและฟอนต์ประจำธีม Norivelle (พาเลตต์โทนชมพูม่วงพาสเทลละมุน) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cute: ['"Mali"', 'cursive', 'sans-serif'],
+            sans: ['"Prompt"', 'sans-serif'],
+          },
+          colors: {
+            juri: {
+              sky: '#F3E8FD',        /* ม่วงลาเวนเดอร์อ่อน */
+              skyDeep: '#E3CEF9',    /* ม่วงพาสเทล */
+              pink: '#F5BCE0',       /* ชมพูพาสเทล */
+              pinkSoft: '#FDF0F8',   /* ชมพูอ่อนมาก */
+              cream: '#FAF4FD',      /* ขาวอมม่วงอ่อนละมุน */
+              butter: '#F6E3FA',     /* ม่วงชมพูอ่อน */
+              cocoa: '#654B6E',      /* ม่วงพลัมอุ่น */
+              cocoaLight: '#967CA0', /* ม่วงเทาอ่อน */
+              cocoaDark: '#473152',  /* ม่วงเข้มอ่านง่าย */
+              mint: '#ECE0FC',       /* ม่วงอ่อนสำหรับป้ายแท็ก */
+              mintText: '#5D379E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* พื้นหลังโทนสีชมพูม่วงพาสเทลไล่เฉดละมุน */
+    body {
+      font-family: 'Prompt', sans-serif;
+      color: #654B6E;
+      background-color: #F7ECFA;
+      background-image: linear-gradient(180deg, #FDEEF7 0%, #F7ECFA 48%, #EEE4FB 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* การ์ดสีขาวคลีน มุมมน ขอบและเงานุ่มโทนชมพูม่วง */
+    .juri-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 26px -14px rgba(114, 72, 134, 0.17), 0 1px 3px rgba(114, 72, 134, 0.05);
+    }
+
+    /* การ์ดสินค้ามุมมนเต็มขอบรูป */
+    .juri-card-soft {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(236, 212, 240, 0.92);
+      box-shadow: 0 8px 22px -14px rgba(114, 72, 134, 0.16), 0 1px 2px rgba(114, 72, 134, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .juri-card-soft:hover {
+      transform: translateY(-2px);
+      border-color: #E4A9DC;
+      box-shadow: 0 14px 26px -14px rgba(154, 96, 174, 0.28);
+    }
+
+    /* แถบเมนูลอยด้านล่างแบบคลีน */
+    .juri-pill-nav {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(235, 204, 238, 0.92);
+      box-shadow: 0 12px 30px -10px rgba(101, 75, 110, 0.2);
+    }
+
+    /* กรอบเส้นประสำหรับสถานะว่างเปล่า */
+    .juri-dashed {
+      border: 1.5px dashed #DEC0E8;
+    }
+
+    /* พื้นหลังภาพตัวอย่าง DEMO แบบเต็มกรอบไม่มีเส้นประด้านใน */
+    .demo-placeholder {
+      background: linear-gradient(145deg, #FEF0F8 0%, #F5ECFC 55%, #EDE2FA 100%);
+    }
+
+    /* แผ่นเสียงซีดี (CD Record) โทนชมพูม่วงเหลือบมุก */
+    .cd-disc {
+      position: relative;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at center, #FFFFFF 0 15%, #E6B5E8 15.5% 19%, transparent 19.5%),
+        conic-gradient(
+          from 35deg,
+          #EFE2FB 0deg,
+          #FFFDFE 45deg,
+          #F8C5E4 95deg,
+          #F5E6FC 150deg,
+          #DFCAF8 210deg,
+          #FFFFFF 265deg,
+          #F5BCE0 315deg,
+          #EFE2FB 360deg
+        );
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+        0 4px 12px -4px rgba(114, 72, 134, 0.24);
+      animation: spinDisc 7.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .cd-disc::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+
+    .cd-disc::after {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border-radius: 9999px;
+      border: 1px solid rgba(133, 94, 152, 0.22);
+      pointer-events: none;
+    }
+
+    /* หมุนแผ่นซีดีเมื่อกำลังเล่นเพลง */
+    .music-btn.is-playing .cd-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* โน้ตดนตรีลอยฟุ้งน่ารักๆ โทนชมพูม่วง */
+    .music-note {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      color: #C774BA;
+      text-shadow: 0 0 8px rgba(240, 184, 232, 0.95), 0 0 14px rgba(255, 255, 255, 0.95);
+      filter: drop-shadow(0 2px 4px rgba(199, 116, 186, 0.34));
+      transition: opacity 0.35s ease;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .music-btn.is-playing .music-note-1 {
+      animation: floatNoteA 2.9s ease-in-out infinite;
+    }
+    .music-btn.is-playing .music-note-2 {
+      animation: floatNoteB 3.3s ease-in-out 0.85s infinite;
+    }
+    .music-btn.is-playing .music-note-3 {
+      animation: floatNoteC 3.1s ease-in-out 1.7s infinite;
+    }
+
+    @keyframes floatNoteA {
+      0%   { opacity: 0; transform: translate(0px, 2px) scale(0.65) rotate(-10deg); filter: blur(0.6px); }
+      25%  { opacity: 0.95; filter: blur(0px); }
+      75%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(-12px, -26px) scale(1.08) rotate(12deg); filter: blur(1.2px); }
+    }
+
+    @keyframes floatNoteB {
+      0%   { opacity: 0; transform: translate(0px, 2px) scale(0.6) rotate(8deg); filter: blur(0.6px); }
+      28%  { opacity: 0.9; filter: blur(0px); }
+      75%  { opacity: 0.65; }
+      100% { opacity: 0; transform: translate(11px, -30px) scale(1.1) rotate(-14deg); filter: blur(1.3px); }
+    }
+
+    @keyframes floatNoteC {
+      0%   { opacity: 0; transform: translate(0px, 4px) scale(0.58) rotate(-6deg); filter: blur(0.5px); }
+      30%  { opacity: 0.85; filter: blur(0px); }
+      80%  { opacity: 0.55; }
+      100% { opacity: 0; transform: translate(-2px, -32px) scale(1.02) rotate(10deg); filter: blur(1.4px); }
+    }
+
+    /* ปรับแต่ง Scrollbar ให้นุ่มนวล */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5ECFA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFB6E6;
+      border-radius: 999px;
+    }
+
+    /* แอนิเมชันเปิด Modal */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* สไตล์เฉพาะเมื่อเปิด "โหมดแก้ไขตรงหน้าเว็บ" */
+    .edit-only {
+      display: none;
+    }
+    body.inline-edit-mode .edit-only {
+      display: inline-flex;
+    }
+    .edit-only-block {
+      display: none;
+    }
+    body.inline-edit-mode .edit-only-block {
+      display: block;
+    }
+    body.inline-edit-mode [data-inline-editable="true"] {
+      outline: 1.5px dashed #D68CCB;
+      outline-offset: 3px;
+      border-radius: 10px;
+      background: rgba(254, 247, 253, 0.9);
+      cursor: text;
+      transition: background 0.15s ease, outline-color 0.15s ease;
+    }
+    body.inline-edit-mode [data-inline-editable="true"]:focus {
+      outline: 2px solid #A95BB0;
+      background: #FFFFFF;
+    }
+
+    /* ซ่อน Scrollbar สำหรับแถวสไลด์รูปภาพหน้าหลัก */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-28 selection:bg-juri-pink/60 selection:text-juri-cocoaDark">
+
+  <!-- แถบควบคุมด้านบน (แสดงเฉพาะเมื่อเปิด "โหมดแก้ไขตรงหน้าเว็บ") -->
+  <div id="inlineEditBar" class="hidden sticky top-0 z-40 bg-[#473152]/95 backdrop-blur-md text-white px-4 py-2.5 shadow-md">
+    <div class="w-full max-w-[540px] md:max-w-[660px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-cute">
+        <span class="w-2 h-2 rounded-full bg-[#F5BCE0] animate-pulse"></span>
+        <span>โหมดแก้ไขตรงหน้าเว็บ — แตะข้อความหรือรูปเพื่อแก้ได้ทันที</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          onclick="openFullAdminFromBar()"
+          class="text-[11px] font-medium px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors"
+        >
+          เปิดหลังบ้านเต็ม
+        </button>
+        <button
+          type="button"
+          onclick="setInlineEditMode(false)"
+          class="font-cute font-semibold text-xs px-3.5 py-1 rounded-full bg-[#F5BCE0] hover:bg-[#ECA6D2] text-[#473152] transition-colors"
+        >
+          เสร็จสิ้น
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- คอนเทนเนอร์หลัก คุมสัดส่วนให้อ่านง่ายทั้งมือถือ แท็บเล็ต และคอมพิวเตอร์ -->
+  <main class="w-full max-w-[540px] md:max-w-[660px] mx-auto px-4 pt-6 space-y-5">
+
+    <!-- =========================================================
+         ส่วนที่ 1: หัวร้าน (Header Card) — โลโก้ + ชื่อร้าน/สโลแกน + แผ่นเสียงซีดี
+         ========================================================= -->
+    <header class="juri-card rounded-[26px] px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3">
+      <!-- ซ้าย: โลโก้ร้านวงกลม + จุดสถานะเปิดร้าน -->
+      <div class="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+        <div
+          onclick="if (isInlineEditMode) openQuickEditShopMedia('logo')"
+          class="relative shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-[#F5BCE0] via-[#E8C5F8] to-[#C8AFF6] shadow-xs"
+        >
+          <div class="w-full h-full rounded-full overflow-hidden bg-white border-2 border-white">
+            <img
+              id="shopLogoImg"
+              src="https://i.postimg.cc/KjhBjVs1/IMG-3735.png"
+              alt="โลโก้ร้าน Norivelle"
+              onerror="handleImageError(this, 'LOGO')"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- จุดสถานะเปิดร้าน -->
+          <span class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#C996EE] border-2 border-white shadow-xs"></span>
+          <!-- ปุ่มแก้ไขโลโก้ (แสดงเฉพาะโหมดแก้ไขตรงหน้าเว็บ) -->
+          <span class="edit-only absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#473152] text-white text-[10px] items-center justify-center shadow cursor-pointer">
+            ✎
+          </span>
+        </div>
+
+        <!-- กลาง: ชื่อร้าน + สโลแกน -->
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <h1
+            id="shopNameText"
+            data-inline-editable="true"
+            contenteditable="false"
+            class="font-cute font-bold text-base sm:text-lg text-juri-cocoaDark leading-snug truncate"
+          >
+            Norivelle
+          </h1>
+          <p
+            id="shopSloganText"
+            data-inline-editable="true"
+            contenteditable="false"
+            class="text-[11px] sm:text-xs text-juri-cocoaLight leading-snug line-clamp-2"
+          >
+            เช่า-ขายไอดีเกม ราคาน่ารัก ปลอดภัย ใส่ใจทุกออเดอร์
+          </p>
+        </div>
+      </div>
+
+      <!-- ขวา: ปุ่มแผ่นเสียงซีดี + โน้ตดนตรีลอยฟุ้ง (แตะหน้าจอเล่นอัตโนมัติ) -->
+      <button
+        id="musicDiscBtn"
+        type="button"
+        aria-label="เปิดหรือปิดเพลงพื้นหลัง"
+        aria-pressed="false"
+        title="แตะเพื่อเปิด/ปิดเพลงพื้นหลัง"
+        class="music-btn relative shrink-0 w-12 h-12 sm:w-13 sm:h-13 rounded-full flex items-center justify-center focus:outline-none group"
+      >
+        <!-- โน้ตดนตรีลอยฟุ้ง -->
+        <span class="music-note music-note-1 -top-1 left-0 text-sm">♪</span>
+        <span class="music-note music-note-2 -top-2 right-0 text-xs">♫</span>
+        <span class="music-note music-note-3 -top-2.5 left-1/2 -translate-x-1/2 text-[11px]">♩</span>
+
+        <!-- แผ่นเสียงซีดี -->
+        <span class="cd-disc w-11 h-11 sm:w-12 sm:h-12 block transition-transform duration-200 group-hover:scale-105 group-active:scale-95"></span>
+
+        <!-- ป้ายสถานะเสียงขนาดเล็กมุมขวาล่าง -->
+        <span
+          id="musicStatusDot"
+          class="absolute -bottom-0.5 -right-0.5 min-w-[18px] min-h-[18px] rounded-full bg-white border border-[#EBD0F0] text-[9px] font-bold flex items-center justify-center shadow-xs text-juri-cocoaLight/60"
+        >
+          ✕
+        </span>
+      </button>
+    </header>
+
+    <!-- =========================================================
+         ส่วนที่ 2: แบนเนอร์ร้าน (Banner) — เต็มกรอบไร้ขอบขาว
+         ========================================================= -->
+    <section aria-label="แบนเนอร์ร้าน" class="relative">
+      <div
+        onclick="if (isInlineEditMode) openQuickEditShopMedia('banner')"
+        class="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-[24px] overflow-hidden shadow-[0_10px_28px_-14px_rgba(114,72,134,0.24)] bg-[#FDF2FA]"
+      >
+        <img
+          id="shopBannerImg"
+          src="https://i.postimg.cc/Pq31dkNp/IMG-1149.jpg"
+          alt="แบนเนอร์ร้าน Norivelle"
+          onerror="handleImageError(this, 'BANNER')"
+          class="w-full h-full object-cover"
+        />
+        <span class="edit-only absolute top-3 right-3 items-center gap-1 text-xs font-cute font-semibold px-3 py-1.5 rounded-full bg-[#473152]/90 text-white shadow cursor-pointer">
+          ✎ เปลี่ยนแบนเนอร์
+        </span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ส่วนที่ 3: ไฮไลท์วงกลม (Highlights) — เพิ่ม/ลบวงได้อย่างอิสระ
+         ========================================================= -->
+    <section aria-label="ไฮไลท์ร้าน" class="space-y-2">
+      <div class="edit-only w-full items-center justify-between px-1">
+        <span class="text-xs font-cute font-semibold text-juri-cocoaLight">ไฮไลท์ร้าน (แตะวงเพื่อแก้ไขหรือลบ)</span>
+        <button
+          type="button"
+          onclick="openQuickAddHighlight()"
+          class="inline-flex items-center gap-1 text-[11px] font-cute font-semibold px-3 py-1 rounded-full bg-[#473152] hover:bg-[#382542] text-white shadow-xs transition-colors"
+        >
+          + เพิ่มไฮไลท์
+        </button>
+      </div>
+      <div id="highlightsContainer" class="grid grid-cols-5 gap-2 sm:gap-3.5 px-0.5">
+        <!-- สร้างรายการวงกลมไฮไลท์รูปภาพผ่าน JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ส่วนที่ 4A: หน้าหลัก — หัวข้อต่างๆ และรูปภาพขอบมนไร้ขอบเรียงลงมา
+         ========================================================= -->
+    <section id="homeSectionsContainer" aria-label="ข้อมูลและบริการหน้าหลัก" class="pt-1 space-y-6">
+      <!-- Render หัวข้อพร้อมแถวรูปภาพเลื่อนซ้าย-ขวาผ่าน JavaScript -->
+    </section>
+
+    <!-- =========================================================
+         ส่วนที่ 4B & 5: แท็บรหัสเช่า / ขายรหัส — ปุ่มเชื่อมลิงก์และกริดรูปการ์ด 2 คอลัมน์
+         ========================================================= -->
+    <section id="idCatalogSection" aria-label="รายการไอดี" class="hidden pt-1 space-y-3.5">
+      <!-- ปุ่มเชื่อมลิงก์ "ดูไอดีเพิ่มเติม Click" (แยกลิงก์อิสระสำหรับหน้ารหัสเช่าและหน้าขายรหัส) -->
+      <div class="flex items-center gap-2">
+        <a
+          id="moreIdLinkBtn"
+          href="https://line.me/ti/p/~norivelle"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="handleMoreIdLinkClick(event)"
+          class="juri-card relative flex-1 rounded-[22px] px-5 py-3.5 flex items-center justify-center gap-2 text-juri-cocoaDark hover:bg-[#FDF4FB] hover:border-[#E5B3E2] active:scale-[0.99] transition-all group"
+        >
+          <span class="font-cute font-bold text-sm sm:text-base text-[#593E66] group-hover:text-[#A855B0] transition-colors">
+            ดูไอดีเพิ่มเติม
+          </span>
+          <span class="text-[11px] sm:text-xs font-cute font-bold px-2.5 py-0.5 rounded-full bg-[#F5D6EE] text-[#844594] group-hover:bg-[#EAC0E4] transition-colors">
+            Click
+          </span>
+          <span class="edit-only absolute right-3 top-1/2 -translate-y-1/2 items-center gap-1 text-[10px] font-cute font-semibold px-2.5 py-1 rounded-full bg-[#473152]/90 text-white shadow">
+            ✎ แก้ไขลิงก์
+          </span>
+        </a>
+
+        <!-- ปุ่มเพิ่มไอดีด่วน (แสดงเฉพาะเมื่อเปิดโหมดแก้ไขตรงหน้าเว็บ) -->
+        <button
+          type="button"
+          onclick="openQuickAddItem()"
+          class="edit-only shrink-0 items-center gap-1 text-xs font-cute font-semibold px-3.5 py-3 rounded-[20px] bg-[#473152] hover:bg-[#382542] text-white shadow-xs transition-colors"
+        >
+          + เพิ่มไอดี
+        </button>
+      </div>
+
+      <!-- กริดการ์ด 2 คอลัมน์ (แสดงเฉพาะรูปเต็มกรอบและป้ายแท็ก แนะนำ / ไอดีใหม่) -->
+      <div id="itemsGrid" class="grid grid-cols-2 gap-3 sm:gap-4">
+        <!-- การ์ดรายการไอดีจะถูก Render ผ่าน JavaScript -->
+      </div>
+
+      <!-- สถานะกรณีไม่พบรายการ -->
+      <div id="emptyState" class="hidden juri-dashed rounded-[26px] bg-white/75 p-8 text-center space-y-2">
+        <div class="text-3xl">🥣</div>
+        <p class="font-cute font-semibold text-juri-cocoaDark">ยังไม่มีรายการในหมวดนี้</p>
+        <p class="text-xs text-juri-cocoaLight">ลองเลือกหมวดหมู่อื่น หรือเข้าสู่ระบบหลังบ้านด้านล่างเพื่อเพิ่มรายการในโหมด Demo</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ส่วนช่องทางการติดต่อด้านล่างสุด (แบบเชื่อมลิงก์ เพิ่ม/ลบ/แก้ไขได้อิสระ)
+         ========================================================= -->
+    <section aria-label="ช่องทางการติดต่อ" class="pt-3">
+      <div class="juri-card rounded-[24px] px-5 py-4 space-y-3 text-center">
+        <div class="flex items-center justify-center gap-2 relative">
+          <h2 class="font-cute font-bold text-sm text-[#593E66] tracking-wide">
+            ช่องทางการติดต่อ
+          </h2>
+          <button
+            type="button"
+            onclick="openQuickAddContact()"
+            class="edit-only items-center gap-1 text-[10px] font-cute font-semibold px-2.5 py-0.5 rounded-full bg-[#473152] hover:bg-[#382542] text-white shadow-xs transition-colors"
+          >
+            + เพิ่มช่องทาง
+          </button>
+        </div>
+        <div id="contactsContainer" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <!-- Render ปุ่มไอคอนลิงก์ช่องทางติดต่อผ่าน JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ส่วนท้ายเว็บ (Footer) — ปุ่มโหมดแก้ไขตรงหน้าเว็บ และปุ่มระบบหลังบ้าน Demo
+         ========================================================= -->
+    <footer class="pt-2 pb-4 text-center space-y-2.5">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button
+          id="toggleInlineEditBtn"
+          type="button"
+          onclick="toggleInlineEditMode()"
+          class="inline-flex items-center gap-1.5 text-[11px] font-cute font-semibold px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-[#E7CFE9] text-juri-cocoa shadow-xs transition-all"
+        >
+          <span>✎ แก้ไขตรงหน้าเว็บ</span>
+        </button>
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-[11px] font-cute font-semibold px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-[#E7CFE9] text-juri-cocoa shadow-xs transition-all"
+        >
+          <span>⚙ ระบบหลังบ้าน (Demo)</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-juri-cocoaLight/85">
+        Norivelle • เว็บไซต์ Demo (บันทึกข้อมูลชั่วคราวในเบราว์เซอร์)
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: หน้าต่างดูไฮไลท์แบบ Story Viewer (คล้ายไฮไลท์เฟส ไม่มีแถบแคปชันด้านล่าง)
+       ========================================================= -->
+  <div id="highlightModal" class="hidden fixed inset-0 z-50 bg-[#2E1E38]/70 backdrop-blur-[4px] flex items-center justify-center p-3 sm:p-5">
+    <div class="animate-pop relative w-full max-w-[380px] aspect-[9/16] max-h-[88vh] bg-[#FFFDFB] rounded-[28px] overflow-hidden shadow-2xl border border-white/40 flex flex-col">
+      <!-- แถบ Progress ด้านบน -->
+      <div id="hlProgressWrap" class="absolute top-2.5 inset-x-3 z-20 flex gap-1.5"></div>
+
+      <!-- ส่วนหัว Story (รูปปกเล็ก + ชื่อไฮไลท์ + เลขหน้า + ปุ่มปิด) -->
+      <div class="absolute top-6 inset-x-3 z-20 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 bg-black/25 backdrop-blur-md rounded-full pl-1.5 pr-3 py-1">
+          <div id="hlModalThumb" class="w-7 h-7 rounded-full overflow-hidden bg-white shrink-0 border border-white/80"></div>
+          <div class="min-w-0 leading-tight">
+            <h3 id="hlModalTitle" class="font-cute font-bold text-xs text-white truncate drop-shadow-xs">ไฮไลท์</h3>
+            <p id="hlModalCounter" class="text-[10px] text-white/85">1 / 1</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('highlightModal')"
+          class="w-8 h-8 rounded-full bg-black/30 hover:bg-black/45 text-white flex items-center justify-center text-sm backdrop-blur-md transition-colors shrink-0"
+          aria-label="ปิดไฮไลท์"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- พื้นที่แสดงรูปสไลด์เต็มกรอบ -->
+      <div id="hlSlideMediaWrap" class="w-full h-full relative bg-juri-cream"></div>
+
+      <!-- โซนแตะซ้าย-ขวาเพื่อเลื่อนสไลด์ -->
+      <button
+        type="button"
+        onclick="stepHighlightSlide(-1)"
+        aria-label="สไลด์ก่อนหน้า"
+        class="absolute inset-y-16 left-0 w-1/3 z-10 focus:outline-none"
+      ></button>
+      <button
+        type="button"
+        onclick="stepHighlightSlide(1)"
+        aria-label="สไลด์ถัดไป"
+        class="absolute inset-y-16 right-0 w-2/3 z-10 focus:outline-none"
+      ></button>
+
+      <!-- ปุ่มลูกศรซ้าย-ขวา -->
+      <button
+        id="hlPrevBtn"
+        type="button"
+        onclick="stepHighlightSlide(-1)"
+        aria-label="รูปก่อนหน้า"
+        class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/30 hover:bg-black/45 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+      >
+        ‹
+      </button>
+      <button
+        id="hlNextBtn"
+        type="button"
+        onclick="stepHighlightSlide(1)"
+        aria-label="รูปถัดไป"
+        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/30 hover:bg-black/45 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1B: หน้าต่างขยายดูรูปภาพหน้าหลัก (Image Lightbox)
+       ========================================================= -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-50 bg-[#473152]/55 backdrop-blur-[4px] flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-md bg-white rounded-[26px] border-2 border-[#EBD0EE] shadow-2xl overflow-hidden">
+      <!-- หัว Lightbox -->
+      <div class="px-4 py-3 bg-[#FDF5FC] border-b border-[#EED9F0] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p id="lightboxSectionTitle" class="text-[11px] text-juri-cocoaLight truncate">หมวดหมู่</p>
+          <h3 id="lightboxImageLabel" class="font-cute font-bold text-sm text-juri-cocoaDark truncate">รูปภาพ</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('imageLightboxModal')"
+          class="w-8 h-8 rounded-full bg-white hover:bg-juri-pinkSoft border border-[#E7CCE9] flex items-center justify-center text-juri-cocoa shrink-0 transition-colors"
+          aria-label="ปิดหน้าต่าง"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- รูปเต็มกรอบ + ปุ่มเลื่อนซ้าย-ขวา -->
+      <div class="relative aspect-square w-full bg-juri-cream overflow-hidden">
+        <div id="lightboxMediaWrap" class="w-full h-full"></div>
+        <button
+          id="lightboxPrevBtn"
+          type="button"
+          onclick="stepLightboxImage(-1)"
+          aria-label="รูปก่อนหน้า"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E7CCE9] text-juri-cocoaDark shadow flex items-center justify-center transition-colors"
+        >
+          ‹
+        </button>
+        <button
+          id="lightboxNextBtn"
+          type="button"
+          onclick="stepLightboxImage(1)"
+          aria-label="รูปถัดไป"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E7CCE9] text-juri-cocoaDark shadow flex items-center justify-center transition-colors"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- แถบล่างบอกลำดับรูป -->
+      <div class="px-4 py-2.5 bg-white flex items-center justify-between border-t border-[#F1E2F3]">
+        <span id="lightboxCounter" class="text-xs text-juri-cocoaLight">รูปที่ 1 / 1</span>
+        <button
+          type="button"
+          onclick="closeModal('imageLightboxModal')"
+          class="font-cute font-semibold text-xs px-4 py-1.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-colors"
+        >
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: หน้าต่างแสดงรูปไอดีขยาย (Item Image Modal)
+       ========================================================= -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-[#473152]/40 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-md max-h-[90vh] overflow-hidden bg-white rounded-[26px] border-2 border-[#EBD0EE] shadow-2xl">
+      <!-- ส่วนรูปเต็มกรอบ + ป้ายแท็ก -->
+      <div class="relative aspect-square w-full bg-juri-cream overflow-hidden">
+        <div id="detailMediaWrap" class="w-full h-full"></div>
+        <button
+          type="button"
+          onclick="closeModal('detailModal')"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-juri-pinkSoft border border-[#E7CCE9] flex items-center justify-center text-juri-cocoa shadow-sm transition-colors"
+          aria-label="ปิดหน้าต่าง"
+        >
+          ✕
+        </button>
+        <div id="detailBadgesWrap" class="absolute top-3 left-3 flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ระบบหลังบ้านจำลอง (Admin Backoffice Demo Panel)
+       รองรับ: เพิ่ม / แก้ไข / ลบ ไอดี, ไฮไลท์, หัวข้อหน้าหลัก, ช่องทางติดต่อ และข้อมูลร้าน
+       ========================================================= -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-[#473152]/45 backdrop-blur-[4px] flex items-center justify-center p-3 sm:p-5">
+    <div class="animate-pop w-full max-w-2xl max-h-[92vh] bg-[#FFFDFE] rounded-[30px] border-2 border-[#E8C8EC] shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- หัวระบบหลังบ้าน -->
+      <div class="bg-gradient-to-r from-[#FDEAF6] via-[#F7ECFC] to-[#ECE2FA] px-5 py-4 border-b border-[#EED7F0] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-cute font-bold text-lg text-juri-cocoaDark">ระบบหลังบ้าน (Demo)</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#A855B0] border border-[#E8C2EC]">
+              Local Demo
+            </span>
+          </div>
+          <p class="text-xs text-juri-cocoaLight mt-0.5">
+            จัดการเพิ่ม ลบ แก้ไขไอดี ไฮไลท์ และข้อมูลร้านได้ทันที
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('adminModal')"
+          class="w-9 h-9 rounded-full bg-white hover:bg-juri-pinkSoft border border-[#E7CCE9] flex items-center justify-center text-juri-cocoa transition-colors shrink-0"
+          aria-label="ปิดระบบหลังบ้าน"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- แถบแจ้งเตือนความโปร่งใสว่าเป็น Demo ยังไม่ได้เชื่อมฐานข้อมูลจริง -->
+      <div class="bg-[#F9EFFD] border-b border-[#E9D3F3] px-5 py-2 text-[11px] text-[#6E4984] flex items-center gap-2 shrink-0">
+        <span class="shrink-0">ℹ️</span>
+        <span>
+          <strong>โหมดทดลองใช้งาน:</strong> ข้อมูลและรูปภาพที่นำเข้าจากคลังจะบันทึกชั่วคราวในเบราว์เซอร์ (localStorage) ยังไม่ได้เชื่อมฐานข้อมูลจริงและยังไม่มีระบบล็อกอินรักษาความปลอดภัย
+        </span>
+      </div>
+
+      <!-- แท็บเมนูหลังบ้าน -->
+      <div class="px-5 pt-3.5 pb-2 border-b border-[#F1E2F3] flex gap-2 overflow-x-auto shrink-0">
+        <button type="button" data-admin-tab="items" class="admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap">
+          จัดการไอดีเช่า/ขาย
+        </button>
+        <button type="button" data-admin-tab="highlights" class="admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap">
+          จัดการไฮไลท์
+        </button>
+        <button type="button" data-admin-tab="homeSections" class="admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap">
+          จัดการหัวข้อหน้าหลัก
+        </button>
+        <button type="button" data-admin-tab="shop" class="admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap">
+          ตั้งค่าร้าน & ช่องทางติดต่อ
+        </button>
+      </div>
+
+      <!-- เนื้อหาหลังบ้าน (Scrollable) -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+
+        <!-- แท็บหลังบ้าน 1: จัดการไอดี (มีเฉพาะประเภท, ป้ายแท็ก และนำเข้ารูปจากคลัง) -->
+        <div id="adminTabItems" class="space-y-5">
+          <form id="itemForm" class="bg-juri-cream/85 border border-[#EAD5EF] rounded-[24px] p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h4 id="itemFormTitle" class="font-cute font-bold text-sm text-juri-cocoaDark">
+                + เพิ่มรายการไอดีใหม่
+              </h4>
+              <button
+                type="button"
+                id="cancelEditItemBtn"
+                class="hidden text-xs text-[#A855B0] hover:underline font-medium"
+              >
+                ยกเลิกการแก้ไข
+              </button>
+            </div>
+
+            <input type="hidden" id="editItemId" value="" />
+            <input type="hidden" id="inputItemImage" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-juri-cocoa mb-1">ประเภท *</label>
+                <select
+                  id="inputItemType"
+                  class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+                >
+                  <option value="rent">รหัสเช่า</option>
+                  <option value="sell">ขายรหัส</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-juri-cocoa mb-1">ป้ายแท็ก *</label>
+                <select
+                  id="inputItemStatus"
+                  class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+                >
+                  <option value="recommended">แนะนำ</option>
+                  <option value="new">ไอดีใหม่</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ช่องนำเข้ารูปภาพไอดีจากคลัง -->
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปภาพไอดี (นำเข้าจากคลัง)</label>
+              <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+                <div id="inputItemImagePreview" class="w-14 h-14 rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0"></div>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <p id="inputItemImageStatus" class="text-[11px] text-juri-cocoaLight truncate">ยังไม่ได้เลือกรูป (แสดงภาพตัวอย่าง Demo)</p>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-cute font-semibold px-3.5 py-1.5 rounded-full bg-[#F1E4FC] hover:bg-[#E5D0FA] text-juri-cocoaDark cursor-pointer transition-colors">
+                      <span>📁 เลือกรูปจากคลัง</span>
+                      <input id="inputItemImageFile" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <button
+                      type="button"
+                      id="clearItemImageBtn"
+                      class="hidden text-[11px] px-2.5 py-1.5 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                    >
+                      ลบรูป
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button
+                id="saveItemBtn"
+                type="submit"
+                class="font-cute font-semibold text-sm px-6 py-2.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-all active:scale-95"
+              >
+                บันทึกรายการ
+              </button>
+            </div>
+          </form>
+
+          <!-- รายการไอดีทั้งหมดในระบบ -->
+          <div class="space-y-2.5">
+            <h4 class="font-cute font-bold text-sm text-juri-cocoaDark">รายการไอดีทั้งหมด</h4>
+            <div id="adminItemsList" class="space-y-2.5">
+              <!-- แสดงรายการผ่าน JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- แท็บหลังบ้าน 2: จัดการไฮไลท์ (เพิ่ม/ลบ/นำเข้ารูปจากคลังได้อิสระ) -->
+        <div id="adminTabHighlights" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-juri-cocoaLight flex-1 min-w-[200px]">
+              เพิ่ม ลบ หรือแก้ไขวงกลมไฮไลท์และนำเข้ารูปสไลด์จากคลังได้อย่างอิสระ
+            </p>
+            <button
+              type="button"
+              onclick="addAdminHighlightSlot()"
+              class="font-cute font-semibold text-xs px-3.5 py-1.5 rounded-full bg-[#473152] hover:bg-[#382542] text-white transition-colors shrink-0"
+            >
+              + เพิ่มไฮไลท์ใหม่
+            </button>
+          </div>
+          <div id="adminHighlightsList" class="space-y-3">
+            <!-- สร้างฟอร์มแก้ไขไฮไลท์ผ่าน JS -->
+          </div>
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              id="saveHighlightsBtn"
+              class="font-cute font-semibold text-sm px-6 py-2.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-all active:scale-95"
+            >
+              บันทึกไฮไลท์ทั้งหมด
+            </button>
+          </div>
+        </div>
+
+        <!-- แท็บหลังบ้าน 3: จัดการหัวข้อและรูปภาพหน้าหลัก (เพิ่ม/ลบหัวข้อและนำเข้ารูปจากคลังได้อิสระ) -->
+        <div id="adminTabHomeSections" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-juri-cocoaLight flex-1 min-w-[200px]">
+              เพิ่ม ลบ หรือแก้ไขหัวข้อ ข้อความกำกับ และนำเข้ารูปภาพบนหน้าหลักจากคลังได้อย่างอิสระ
+            </p>
+            <button
+              type="button"
+              onclick="addAdminHomeSection()"
+              class="font-cute font-semibold text-xs px-3.5 py-1.5 rounded-full bg-[#473152] hover:bg-[#382542] text-white transition-colors shrink-0"
+            >
+              + เพิ่มหัวข้อใหม่
+            </button>
+          </div>
+          <div id="adminHomeSectionsList" class="space-y-3">
+            <!-- สร้างฟอร์มแก้ไขหัวข้อและรูปหน้าหลักผ่าน JS -->
+          </div>
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              id="saveHomeSectionsBtn"
+              class="font-cute font-semibold text-sm px-6 py-2.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-all active:scale-95"
+            >
+              บันทึกหัวข้อหน้าหลักทั้งหมด
+            </button>
+          </div>
+        </div>
+
+        <!-- แท็บหลังบ้าน 4: ตั้งค่าร้าน & ช่องทางการติดต่อ -->
+        <div id="adminTabShop" class="hidden space-y-4">
+          <form id="shopSettingsForm" class="space-y-3.5 bg-juri-cream/85 border border-[#EAD5EF] rounded-[24px] p-4">
+            <input type="hidden" id="inputShopLogo" value="" />
+            <input type="hidden" id="inputShopBanner" value="" />
+
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ชื่อร้าน</label>
+              <input
+                id="inputShopName"
+                type="text"
+                required
+                class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">สโลแกนร้าน</label>
+              <input
+                id="inputShopSlogan"
+                type="text"
+                required
+                class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+              />
+            </div>
+
+            <!-- นำเข้ารูปโลโก้จากคลัง -->
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปโลโก้ร้าน (นำเข้าจากคลัง)</label>
+              <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+                <div id="inputShopLogoPreview" class="w-12 h-12 rounded-full overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0"></div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <p id="inputShopLogoStatus" class="text-[11px] text-juri-cocoaLight truncate">รูปโลโก้ปัจจุบัน</p>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <label class="inline-flex items-center gap-1 text-xs font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E5D0FA] text-juri-cocoaDark cursor-pointer transition-colors">
+                      <span>📁 เลือกรูปโลโก้จากคลัง</span>
+                      <input id="inputShopLogoFile" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- นำเข้ารูปแบนเนอร์จากคลัง -->
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปแบนเนอร์ร้าน (นำเข้าจากคลัง)</label>
+              <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+                <div id="inputShopBannerPreview" class="w-20 h-11 rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0"></div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <p id="inputShopBannerStatus" class="text-[11px] text-juri-cocoaLight truncate">รูปแบนเนอร์ปัจจุบัน</p>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <label class="inline-flex items-center gap-1 text-xs font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E5D0FA] text-juri-cocoaDark cursor-pointer transition-colors">
+                      <span>📁 เลือกรูปแบนเนอร์จากคลัง</span>
+                      <input id="inputShopBannerFile" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ข้อมูลติดต่อร้านหลัก (ข้อความทั่วไป)</label>
+              <input
+                id="inputShopContact"
+                type="text"
+                class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+              />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-juri-cocoa mb-1">ลิงก์ปุ่ม "ดูไอดีเพิ่มเติม Click" (รหัสเช่า)</label>
+                <input
+                  id="inputRentMoreUrl"
+                  type="url"
+                  placeholder="https://..."
+                  class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-juri-cocoa mb-1">ลิงก์ปุ่ม "ดูไอดีเพิ่มเติม Click" (ขายรหัส)</label>
+                <input
+                  id="inputSellMoreUrl"
+                  type="url"
+                  placeholder="https://..."
+                  class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]"
+                />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <button
+                type="button"
+                id="resetDemoBtn"
+                class="text-xs font-medium px-4 py-2 rounded-full bg-white hover:bg-[#FCE7F4] border border-[#E5CCE9] text-[#A84B82] transition-colors"
+              >
+                รีเซ็ตข้อมูล Demo เริ่มต้น
+              </button>
+              <button
+                type="submit"
+                class="font-cute font-semibold text-sm px-6 py-2.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-all active:scale-95"
+              >
+                บันทึกข้อมูลร้าน
+              </button>
+            </div>
+          </form>
+
+          <!-- ส่วนจัดการปุ่มช่องทางการติดต่อ (เพิ่ม/ลบ/แก้ไขได้อิสระ) -->
+          <div class="bg-juri-cream/85 border border-[#EAD5EF] rounded-[24px] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 class="font-cute font-bold text-sm text-juri-cocoaDark">ปุ่มช่องทางการติดต่อด้านล่างสุด</h4>
+                <p class="text-[11px] text-juri-cocoaLight">เพิ่ม ลบ หรือแก้ไขปุ่มไอคอนช่องทางติดต่อได้ตามต้องการ</p>
+              </div>
+              <button
+                type="button"
+                onclick="addAdminContactSlot()"
+                class="font-cute font-semibold text-xs px-3 py-1.5 rounded-full bg-[#473152] hover:bg-[#382542] text-white transition-colors shrink-0"
+              >
+                + เพิ่มช่องทาง
+              </button>
+            </div>
+            <div id="adminContactsList" class="space-y-2">
+              <!-- สร้างรายการช่องทางติดต่อผ่าน JS -->
+            </div>
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                id="saveContactsBtn"
+                class="font-cute font-semibold text-sm px-5 py-2 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-all active:scale-95"
+              >
+                บันทึกช่องทางการติดต่อ
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: หน้าต่างยืนยันแบบน่ารัก (แทน confirm() ของเบราว์เซอร์)
+       ========================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-[#473152]/45 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-sm bg-white rounded-[28px] border-2 border-[#EBD0EE] shadow-2xl p-5 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-juri-pinkSoft border border-[#EBCBE9] mx-auto flex items-center justify-center text-xl">
+        ✨
+      </div>
+      <div class="space-y-1">
+        <h4 id="confirmTitle" class="font-cute font-bold text-base text-juri-cocoaDark">ยืนยันการทำรายการ</h4>
+        <p id="confirmMessage" class="text-xs sm:text-sm text-juri-cocoaLight leading-relaxed">ต้องการดำเนินการต่อใช่ไหมคะ?</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button
+          type="button"
+          id="confirmCancelBtn"
+          class="font-cute font-semibold text-sm py-2.5 rounded-full bg-juri-cream hover:bg-[#EFE2F8] text-juri-cocoa transition-colors"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          id="confirmOkBtn"
+          class="font-cute font-semibold text-sm py-2.5 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-colors"
+        >
+          ยืนยัน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: หน้าต่างแก้ไขด่วนตรงหน้าเว็บ (Quick On-Page Editor)
+       ========================================================= -->
+  <div id="quickEditModal" class="hidden fixed inset-0 z-[55] bg-[#473152]/45 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-md max-h-[88vh] bg-[#FFFDFE] rounded-[28px] border-2 border-[#EBD0EE] shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-[#FDEAF6] via-[#F7ECFC] to-[#ECE2FA] border-b border-[#EED7F0] flex items-center justify-between gap-2 shrink-0">
+        <h3 id="quickEditTitle" class="font-cute font-bold text-base text-juri-cocoaDark truncate">แก้ไขข้อมูล</h3>
+        <button
+          type="button"
+          onclick="closeModal('quickEditModal')"
+          class="w-8 h-8 rounded-full bg-white hover:bg-juri-pinkSoft border border-[#E7CCE9] flex items-center justify-center text-juri-cocoa shrink-0"
+          aria-label="ปิดหน้าต่างแก้ไข"
+        >
+          ✕
+        </button>
+      </div>
+      <form id="quickEditForm" class="p-5 overflow-y-auto space-y-3.5">
+        <div id="quickEditFields" class="space-y-3"></div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button
+            type="button"
+            id="quickEditDeleteBtn"
+            class="hidden text-xs font-medium px-3.5 py-2 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+          >
+            ลบช่องนี้
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onclick="closeModal('quickEditModal')"
+              class="font-cute font-semibold text-xs sm:text-sm px-4 py-2 rounded-full bg-juri-cream hover:bg-[#EFE2F8] text-juri-cocoa transition-colors"
+            >
+              ยกเลิก
+            </button>
+            <button
+              type="submit"
+              class="font-cute font-semibold text-xs sm:text-sm px-5 py-2 rounded-full bg-[#F2BBE0] hover:bg-[#E9A4D3] text-juri-cocoaDark transition-colors"
+            >
+              บันทึกทันที
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       แถบเมนูลอยด้านล่าง (Floating Pill Nav) — ตรงตามแบบร่างล่างสุด
+       [หน้าหลัก]   [รหัสเช่า]   [ขายรหัส]
+       ========================================================= -->
+  <nav aria-label="เมนูหลักด้านล่าง" class="fixed bottom-4 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+    <div class="juri-pill-nav pointer-events-auto rounded-full p-1.5 flex items-center gap-1 sm:gap-2">
+      <button
+        type="button"
+        data-tab="home"
+        class="nav-tab-btn font-cute font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all"
+      >
+        หน้าหลัก
+      </button>
+      <button
+        type="button"
+        data-tab="rent"
+        class="nav-tab-btn font-cute font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all"
+      >
+        รหัสเช่า
+      </button>
+      <button
+        type="button"
+        data-tab="sell"
+        class="nav-tab-btn font-cute font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all"
+      >
+        ขายรหัส
+      </button>
+    </div>
+  </nav>
+
+  <!-- แจ้งเตือน Toast มุมล่างเหนือแถบเมนู -->
+  <div id="toastBox" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] max-w-[90vw]">
+    <div class="bg-[#473152] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span>✨</span>
+      <span id="toastMessage">แจ้งเตือน</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // ข้อมูลเริ่มต้นของร้าน Norivelle (เก็บชั่วคราวใน localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'norivelle_demo_store_v4';
+
+    // ชุดรูปภาพที่ผู้ใช้งานส่งมา สำหรับคละใช้งานตามจุดต่างๆ ของเว็บไซต์
+    const USER_GALLERY_IMAGES = [
+      'https://i.postimg.cc/28rfhqCT/IMG-1164.jpg',
+      'https://i.postimg.cc/wjB84SyR/IMG-1165.jpg',
+      'https://i.postimg.cc/bY07yz11/IMG-1166.jpg',
+      'https://i.postimg.cc/htv61T66/IMG-1167.jpg',
+      'https://i.postimg.cc/nzbWx5z1/IMG-1168.jpg',
+      'https://i.postimg.cc/ZnJDBd6y/IMG-1170.jpg',
+      'https://i.postimg.cc/05C4gVqL/IMG-1171.jpg',
+      'https://i.postimg.cc/9F8N0z0b/IMG-1172.jpg',
+      'https://i.postimg.cc/nhNRK5vL/IMG-1173.jpg',
+      'https://i.postimg.cc/FKcPTZZd/IMG-1174.jpg'
+    ];
+
+    const HIGHLIGHT_RING_PALETTE = [
+      'from-[#F5B4DC] to-[#D8B4F8]',
+      'from-[#E4B8F7] to-[#F7BCDD]',
+      'from-[#F8C2E6] to-[#C8A6F5]',
+      'from-[#D6B8FA] to-[#F4B8DC]',
+      'from-[#F2AEE0] to-[#BFA0F2]'
+    ];
+
+    const DEFAULT_DATA = {
+      shop: {
+        name: 'Norivelle',
+        slogan: 'เช่า-ขายไอดีเกม ราคาน่ารัก ปลอดภัย ใส่ใจทุกออเดอร์',
+        logo: 'https://i.postimg.cc/KjhBjVs1/IMG-3735.png',
+        banner: 'https://i.postimg.cc/Pq31dkNp/IMG-1149.jpg',
+        contact: 'LINE / แชทเพจร้าน Norivelle',
+        rentMoreUrl: 'https://line.me/ti/p/~norivelle',
+        sellMoreUrl: 'https://line.me/ti/p/~norivelle'
+      },
+      // ช่องทางการติดต่อด้านล่างสุด (แบบเชื่อมลิงก์ เพิ่ม/ลบ/แก้ไขได้อิสระ)
+      contacts: [
+        { id: 'ct-1', name: 'LINE', type: 'line', value: 'https://line.me/ti/p/~norivelle' },
+        { id: 'ct-2', name: 'Facebook', type: 'facebook', value: 'https://www.facebook.com/' },
+        { id: 'ct-3', name: 'Instagram', type: 'instagram', value: 'https://www.instagram.com/' },
+        { id: 'ct-4', name: 'TikTok', type: 'tiktok', value: 'https://www.tiktok.com/' }
+      ],
+      // ไฮไลท์วงกลม (กดดูแบบ Story Viewer เพิ่ม/ลบได้อิสระ)
+      highlights: [
+        {
+          id: 'hl-1',
+          label: 'โปรโมชั่น',
+          icon: '🎀',
+          coverImage: USER_GALLERY_IMAGES[0],
+          ringClass: HIGHLIGHT_RING_PALETTE[0],
+          slides: [
+            { image: USER_GALLERY_IMAGES[0], caption: '' },
+            { image: USER_GALLERY_IMAGES[5], caption: '' }
+          ]
+        },
+        {
+          id: 'hl-2',
+          label: 'กติกาเช่า',
+          icon: '📝',
+          coverImage: USER_GALLERY_IMAGES[1],
+          ringClass: HIGHLIGHT_RING_PALETTE[1],
+          slides: [
+            { image: USER_GALLERY_IMAGES[1], caption: '' },
+            { image: USER_GALLERY_IMAGES[6], caption: '' }
+          ]
+        },
+        {
+          id: 'hl-3',
+          label: 'รีวิวร้าน',
+          icon: '🍓',
+          coverImage: USER_GALLERY_IMAGES[2],
+          ringClass: HIGHLIGHT_RING_PALETTE[2],
+          slides: [
+            { image: USER_GALLERY_IMAGES[2], caption: '' },
+            { image: USER_GALLERY_IMAGES[7], caption: '' }
+          ]
+        },
+        {
+          id: 'hl-4',
+          label: 'คิวงาน',
+          icon: '🧁',
+          coverImage: USER_GALLERY_IMAGES[3],
+          ringClass: HIGHLIGHT_RING_PALETTE[3],
+          slides: [
+            { image: USER_GALLERY_IMAGES[3], caption: '' },
+            { image: USER_GALLERY_IMAGES[8], caption: '' }
+          ]
+        },
+        {
+          id: 'hl-5',
+          label: 'ติดต่อ',
+          icon: '💌',
+          coverImage: USER_GALLERY_IMAGES[4],
+          ringClass: HIGHLIGHT_RING_PALETTE[4],
+          slides: [
+            { image: USER_GALLERY_IMAGES[4], caption: '' },
+            { image: USER_GALLERY_IMAGES[9], caption: '' }
+          ]
+        }
+      ],
+      // หัวข้อและรูปภาพหน้าหลักทั้ง 7 หมวด (เพิ่ม/ลบหัวข้อและรูปได้อย่างอิสระ)
+      homeSections: [
+        {
+          id: 'sec-rules',
+          title: 'กฏยืนยันตัว / กฏการเช่า',
+          subtitle: '',
+          images: [
+            { label: 'กฏยืนยันตัว', url: USER_GALLERY_IMAGES[0] },
+            { label: 'กฏการเช่า', url: USER_GALLERY_IMAGES[1] }
+          ]
+        },
+        {
+          id: 'sec-promo',
+          title: 'โปรโมชั่น / บัตรสะสมแต้ม',
+          subtitle: '',
+          images: [
+            { label: 'โปรโมชั่น', url: USER_GALLERY_IMAGES[2] },
+            { label: 'บัตรสะสมแต้ม', url: USER_GALLERY_IMAGES[3] }
+          ]
+        },
+        {
+          id: 'sec-bug',
+          title: 'เปลี่ยนข้อมูลเบอร์บัค/ย้ายเลขไม่ส่ง',
+          subtitle: '',
+          images: [
+            { label: 'เปลี่ยนข้อมูลเบอร์บัค', url: USER_GALLERY_IMAGES[4] },
+            { label: 'ย้ายเลขไม่ส่ง', url: USER_GALLERY_IMAGES[5] }
+          ]
+        },
+        {
+          id: 'sec-topup',
+          title: 'เติมเพรช',
+          subtitle: '',
+          images: [
+            { label: 'เรทเติมเพรช 1', url: USER_GALLERY_IMAGES[6] },
+            { label: 'เรทเติมเพรช 2', url: USER_GALLERY_IMAGES[7] }
+          ]
+        },
+        {
+          id: 'sec-cutphoto',
+          title: 'ตัดรูป',
+          subtitle: '',
+          images: [
+            { label: 'ตัวอย่างตัดรูป 1', url: USER_GALLERY_IMAGES[8] },
+            { label: 'ตัวอย่างตัดรูป 2', url: USER_GALLERY_IMAGES[9] }
+          ]
+        },
+        {
+          id: 'sec-installment',
+          title: 'กฏการผ่อนรหัส',
+          subtitle: '( บางตัวเป็นรหัสดัน อาจมีกฏเพิ่มบางข้อนะคะ )',
+          images: [
+            { label: 'กฏการผ่อนรหัส 1', url: USER_GALLERY_IMAGES[1] },
+            { label: 'กฏการผ่อนรหัส 2', url: USER_GALLERY_IMAGES[4] }
+          ]
+        },
+        {
+          id: 'sec-pay',
+          title: 'how 2 pay',
+          subtitle: '( สอบถามก่อนโอนทุกครั้ง )',
+          images: [
+            { label: 'ช่องทางชำระเงิน 1', url: USER_GALLERY_IMAGES[5] },
+            { label: 'ช่องทางชำระเงิน 2', url: USER_GALLERY_IMAGES[9] }
+          ]
+        }
+      ],
+      // รายการไอดีตัวอย่าง (มีเฉพาะรูปภาพและป้ายแท็ก: แนะนำ / ไอดีใหม่)
+      items: [
+        {
+          id: 'item-1',
+          type: 'rent',
+          status: 'recommended',
+          image: USER_GALLERY_IMAGES[0]
+        },
+        {
+          id: 'item-2',
+          type: 'rent',
+          status: 'new',
+          image: USER_GALLERY_IMAGES[2]
+        },
+        {
+          id: 'item-3',
+          type: 'sell',
+          status: 'recommended',
+          image: USER_GALLERY_IMAGES[3]
+        },
+        {
+          id: 'item-4',
+          type: 'rent',
+          status: 'new',
+          image: USER_GALLERY_IMAGES[5]
+        },
+        {
+          id: 'item-5',
+          type: 'sell',
+          status: 'new',
+          image: USER_GALLERY_IMAGES[6]
+        },
+        {
+          id: 'item-6',
+          type: 'sell',
+          status: 'recommended',
+          image: USER_GALLERY_IMAGES[8]
+        }
+      ]
+    };
+
+    // สถานะการทำงานปัจจุบันของหน้าเว็บ
+    let appData = loadData();
+    let activeTab = 'home';           // 'home' | 'rent' | 'sell'
+    let activeAdminTab = 'items';     // 'items' | 'highlights' | 'homeSections' | 'shop'
+    let isInlineEditMode = false;     // โหมดแก้ไขตรงจากหน้าเว็บ
+
+    // สถานะ Story Viewer และ Image Lightbox
+    let activeHighlightId = null;
+    let activeHighlightSlideIdx = 0;
+    let activeLightboxSectionId = null;
+    let activeLightboxImageIdx = 0;
+
+    // ตัวแปรสำหรับ Confirm Modal, Quick Edit Modal และ Toast
+    let confirmCallback = null;
+    let quickEditSubmitHandler = null;
+    let quickEditDeleteHandler = null;
+    let toastTimer = null;
+
+    // ตัวแปรชั่วคราวสำหรับหน้าต่างแก้ไขด่วน (รองรับนำเข้ารูปจากคลัง)
+    let qeSingleImageDraft = '';
+    let qeHighlightCoverDraft = '';
+    let qeHighlightSlidesDraft = [];
+
+    // ตัวแปรระบบเพลงพื้นหลังและแผ่นเสียงซีดี
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicLoopTimer = null;
+    let musicStepIdx = 0;
+    const MUSIC_BOX_MELODY = [
+      523.25, 659.25, 783.99, 659.25,
+      587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.50,
+      987.77, 783.99, 659.25, 587.33
+    ];
+
+    // =========================================================
+    // ฟังก์ชันจัดการข้อมูล (localStorage) และตัวช่วยทั่วไป
+    // =========================================================
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneData(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return cloneData(DEFAULT_DATA);
+
+        if (!parsed.shop) parsed.shop = cloneData(DEFAULT_DATA.shop);
+        if (typeof parsed.shop.rentMoreUrl === 'undefined') {
+          parsed.shop.rentMoreUrl = DEFAULT_DATA.shop.rentMoreUrl;
+        }
+        if (typeof parsed.shop.sellMoreUrl === 'undefined') {
+          parsed.shop.sellMoreUrl = DEFAULT_DATA.shop.sellMoreUrl;
+        }
+
+        if (!Array.isArray(parsed.highlights)) {
+          parsed.highlights = cloneData(DEFAULT_DATA.highlights);
+        }
+        if (!Array.isArray(parsed.homeSections)) {
+          parsed.homeSections = cloneData(DEFAULT_DATA.homeSections);
+        }
+        if (!Array.isArray(parsed.contacts)) {
+          parsed.contacts = cloneData(DEFAULT_DATA.contacts);
+        }
+        if (!Array.isArray(parsed.items)) {
+          parsed.items = cloneData(DEFAULT_DATA.items);
+        }
+
+        // แปลงสถานะเดิม (ว่าง/ติดเช่า/ขายแล้ว) ให้เป็นป้ายแท็กใหม่ (แนะนำ/ไอดีใหม่)
+        parsed.items = parsed.items.map((item, idx) => {
+          let normalizedStatus = item.status;
+          if (normalizedStatus !== 'recommended' && normalizedStatus !== 'new') {
+            normalizedStatus = normalizedStatus === 'rented' ? 'new' : 'recommended';
+          }
+          return {
+            id: item.id || `item-${idx + 1}`,
+            type: item.type === 'sell' ? 'sell' : 'rent',
+            status: normalizedStatus,
+            image: item.image || ''
+          };
+        });
+
+        return parsed;
+      } catch (err) {
+        return cloneData(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        showToast('พื้นที่เก็บภาพ Demo ในเบราว์เซอร์ใกล้เต็ม ลองลบรูปเก่าบางส่วนออกก่อนนะคะ');
+      }
+    }
+
+    // อ่านไฟล์ภาพจากคลังในเครื่อง พร้อมย่อขนาดอัตโนมัติให้บันทึกในโหมด Demo ได้ลื่นไหล
+    function processGalleryImageFile(file, maxDim = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('กรุณาเลือกไฟล์รูปภาพเท่านั้นค่ะ'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์รูปภาพได้'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(reader.result);
+          img.onload = () => {
+            try {
+              let width = img.naturalWidth || img.width;
+              let height = img.naturalHeight || img.height;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.max(1, Math.round(width * ratio));
+                height = Math.max(1, Math.round(height * ratio));
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              const isPngSmall = file.type === 'image/png' && file.size <= 350 * 1024;
+              const dataUrl = isPngSmall
+                ? canvas.toDataURL('image/png')
+                : canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl);
+            } catch (err) {
+              resolve(reader.result);
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ตัวช่วยแสดงภาพพรีวิวและสถานะของช่องนำเข้ารูปจากคลัง
+    function renderPickerPreviewHtml(imgSrc, fallbackIcon = '🖼️') {
+      if (imgSrc && imgSrc.trim() !== '') {
+        return `<img src="${escapeHtml(imgSrc)}" alt="ตัวอย่างรูปภาพ" class="w-full h-full object-cover" />`;
+      }
+      return `<div class="demo-placeholder w-full h-full flex items-center justify-center text-base">${fallbackIcon}</div>`;
+    }
+
+    function getPickerStatusLabel(imgSrc) {
+      if (!imgSrc || imgSrc.trim() === '') return 'ยังไม่ได้เลือกรูป (แสดงภาพตัวอย่าง Demo)';
+      return imgSrc.startsWith('data:') ? 'นำเข้ารูปจากคลังภาพเรียบร้อยแล้ว' : 'ใช้รูปภาพปัจจุบัน';
+    }
+
+    function updateSingleImagePickerUI(hiddenId, previewId, statusId, clearBtnId, value, fallbackIcon = '🖼️') {
+      const hiddenEl = document.getElementById(hiddenId);
+      const previewEl = document.getElementById(previewId);
+      const statusEl = document.getElementById(statusId);
+      const clearBtn = clearBtnId ? document.getElementById(clearBtnId) : null;
+      const cleaned = String(value || '').trim();
+      if (hiddenEl) hiddenEl.value = cleaned;
+      if (previewEl) previewEl.innerHTML = renderPickerPreviewHtml(cleaned, fallbackIcon);
+      if (statusEl) statusEl.textContent = getPickerStatusLabel(cleaned);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !cleaned);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const textEl = document.getElementById('toastMessage');
+      if (!box || !textEl) return;
+      textEl.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      const anyOpen = ['highlightModal', 'imageLightboxModal', 'detailModal', 'adminModal', 'confirmModal', 'quickEditModal']
+        .some((mId) => {
+          const m = document.getElementById(mId);
+          return m && !m.classList.contains('hidden');
+        });
+      if (!anyOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      openModal('confirmModal');
+    }
+
+    // =========================================================
+    // ภาพตัวอย่าง DEMO (เต็มกรอบไม่มีเส้นประกั้น) และ Fallback กรณีโหลดรูปไม่ได้
+    // =========================================================
+    function buildDemoPlaceholderMarkup(label, isLarge = false) {
+      return `
+        <div class="demo-placeholder w-full h-full flex flex-col items-center justify-center text-center p-4 select-none">
+          <span class="${isLarge ? 'text-4xl' : 'text-2xl'} mb-1.5">🥣</span>
+          <span class="font-cute font-bold ${isLarge ? 'text-sm' : 'text-xs'} tracking-widest text-juri-cocoaLight">DEMO</span>
+          ${label ? `<span class="text-[11px] text-juri-cocoaLight/80 mt-0.5 line-clamp-1">${escapeHtml(label)}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function buildHomeDemoMarkup(label, isLarge = false) {
+      return `
+        <div class="demo-placeholder w-full h-full flex flex-col items-center justify-center text-center p-4 select-none">
+          <span class="${isLarge ? 'text-4xl' : 'text-2xl'} mb-1">🍮</span>
+          <span class="font-cute font-bold ${isLarge ? 'text-sm' : 'text-xs'} tracking-widest text-juri-cocoaLight">DEMO</span>
+          ${label ? `<span class="text-[11px] text-juri-cocoaLight/85 mt-0.5 line-clamp-1">${escapeHtml(label)}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function buildHighlightDemoMarkup(icon, label, isSlide = false) {
+      return `
+        <div class="demo-placeholder w-full h-full flex flex-col items-center justify-center text-center p-3 select-none">
+          <span class="${isSlide ? 'text-5xl mb-2' : 'text-xl sm:text-2xl'}">${escapeHtml(icon || '🎀')}</span>
+          <span class="font-cute font-bold ${isSlide ? 'text-sm tracking-widest' : 'text-[8px] tracking-wider'} text-juri-cocoaLight">DEMO</span>
+          ${isSlide && label ? `<span class="font-cute text-xs text-juri-cocoa mt-1">${escapeHtml(label)}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function handleImageError(imgEl, label) {
+      imgEl.onerror = null;
+      const bg = label === 'LOGO' ? 'FDF0F8' : 'F3E8FD';
+      const size = label === 'LOGO' ? '200x200' : '800x400';
+      imgEl.src = `https://placehold.co/${size}/${bg}/654B6E?text=${encodeURIComponent(label || 'DEMO')}`;
+    }
+
+    function handleItemImgError(imgEl) {
+      const code = imgEl.getAttribute('data-code') || 'DEMO';
+      const isLarge = imgEl.getAttribute('data-large') === 'true';
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = buildDemoPlaceholderMarkup(code, isLarge);
+      }
+    }
+
+    function handleHomeImgError(imgEl) {
+      const label = imgEl.getAttribute('data-label') || 'DEMO';
+      const isLarge = imgEl.getAttribute('data-large') === 'true';
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = buildHomeDemoMarkup(label, isLarge);
+      }
+    }
+
+    function handleHighlightThumbError(imgEl) {
+      const icon = imgEl.getAttribute('data-icon') || '🎀';
+      const label = imgEl.getAttribute('data-label') || '';
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = buildHighlightDemoMarkup(icon, label, false);
+      }
+    }
+
+    function handleHighlightSlideError(imgEl) {
+      const icon = imgEl.getAttribute('data-icon') || '🎀';
+      const label = imgEl.getAttribute('data-label') || '';
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = buildHighlightDemoMarkup(icon, label, true);
+      }
+    }
+
+    // =========================================================
+    // ส่วนที่ 1 & 2: Render หัวร้านและแบนเนอร์
+    // =========================================================
+    function renderShopHeaderAndBanner() {
+      const nameEl = document.getElementById('shopNameText');
+      const sloganEl = document.getElementById('shopSloganText');
+      const logoImg = document.getElementById('shopLogoImg');
+      const bannerImg = document.getElementById('shopBannerImg');
+
+      if (nameEl) nameEl.textContent = appData.shop.name || DEFAULT_DATA.shop.name;
+      if (sloganEl) sloganEl.textContent = appData.shop.slogan || DEFAULT_DATA.shop.slogan;
+      if (logoImg) logoImg.src = appData.shop.logo || DEFAULT_DATA.shop.logo;
+      if (bannerImg) bannerImg.src = appData.shop.banner || DEFAULT_DATA.shop.banner;
+      document.title = `${appData.shop.name || 'Norivelle'} — บริการเช่าและขายไอดี`;
+    }
+
+    // =========================================================
+    // ส่วนที่ 3: ไฮไลท์วงกลม (รูปภาพ + Story Viewer คล้ายไฮไลท์เฟส)
+    // =========================================================
+    function renderHighlights() {
+      const container = document.getElementById('highlightsContainer');
+      if (!container) return;
+
+      const list = Array.isArray(appData.highlights) ? appData.highlights : [];
+      if (list.length === 0) {
+        container.className = 'px-1';
+        container.innerHTML = `<p class="text-xs text-juri-cocoaLight text-center py-2">ยังไม่มีไฮไลท์</p>`;
+        return;
+      }
+
+      // ถ้ามีไม่เกิน 5 วง ใช้ grid 5 ช่องเท่ากันตามแบบร่าง ถ้าเกิน 5 วงให้เลื่อนแนวนอนได้
+      container.className = list.length <= 5
+        ? 'grid grid-cols-5 gap-2 sm:gap-3.5 px-0.5'
+        : 'flex items-start gap-3 sm:gap-4 overflow-x-auto no-scrollbar px-0.5 pb-1';
+
+      container.innerHTML = list.map((hl, idx) => {
+        const ringClass = hl.ringClass || HIGHLIGHT_RING_PALETTE[idx % HIGHLIGHT_RING_PALETTE.length];
+        const hasCover = hl.coverImage && hl.coverImage.trim() !== '';
+        const visualHtml = hasCover
+          ? `<img
+               src="${escapeHtml(hl.coverImage)}"
+               alt="${escapeHtml(hl.label)}"
+               data-icon="${escapeHtml(hl.icon || '🎀')}"
+               data-label="${escapeHtml(hl.label)}"
+               onerror="handleHighlightThumbError(this)"
+               class="w-full h-full object-cover"
+             />`
+          : buildHighlightDemoMarkup(hl.icon, hl.label, false);
+
+        return `
+          <button
+            type="button"
+            onclick="handleHighlightClick('${escapeHtml(hl.id)}')"
+            class="group flex flex-col items-center gap-1.5 focus:outline-none ${list.length > 5 ? 'shrink-0 w-[64px] sm:w-[74px]' : ''}"
+          >
+            <span class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[2.5px] bg-gradient-to-tr ${ringClass} shadow-xs group-hover:scale-105 group-active:scale-95 transition-transform">
+              <span class="w-full h-full rounded-full bg-white border-2 border-white overflow-hidden block">
+                ${visualHtml}
+              </span>
+              <span class="edit-only absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#473152] text-white text-[10px] items-center justify-center shadow">
+                ✎
+              </span>
+            </span>
+            <span class="text-[11px] sm:text-xs font-medium text-juri-cocoaDark/90 group-hover:text-[#A855B0] truncate max-w-full transition-colors">
+              ${escapeHtml(hl.label)}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleHighlightClick(hlId) {
+      if (isInlineEditMode) {
+        openQuickEditHighlight(hlId);
+      } else {
+        openHighlightStory(hlId);
+      }
+    }
+
+    function openHighlightStory(hlId) {
+      const hl = appData.highlights.find((h) => h.id === hlId);
+      if (!hl) return;
+      activeHighlightId = hlId;
+      activeHighlightSlideIdx = 0;
+      renderHighlightSlide();
+      openModal('highlightModal');
+    }
+
+    function renderHighlightSlide() {
+      const hl = appData.highlights.find((h) => h.id === activeHighlightId);
+      if (!hl) return;
+
+      const slides = Array.isArray(hl.slides) && hl.slides.length > 0
+        ? hl.slides
+        : [{ image: hl.coverImage || '', caption: '' }];
+
+      if (activeHighlightSlideIdx < 0) activeHighlightSlideIdx = 0;
+      if (activeHighlightSlideIdx >= slides.length) activeHighlightSlideIdx = slides.length - 1;
+
+      const slide = slides[activeHighlightSlideIdx];
+
+      // แถบ Progress ด้านบน
+      const progressWrap = document.getElementById('hlProgressWrap');
+      progressWrap.innerHTML = slides.map((_, idx) => `
+        <div class="h-1 flex-1 rounded-full bg-white/40 overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-300 ${idx <= activeHighlightSlideIdx ? 'w-full bg-white' : 'w-0'}"></div>
+        </div>
+      `).join('');
+
+      // รูปปกเล็กและหัวเรื่อง
+      const thumbWrap = document.getElementById('hlModalThumb');
+      if (hl.coverImage && hl.coverImage.trim() !== '') {
+        thumbWrap.innerHTML = `
+          <img
+            src="${escapeHtml(hl.coverImage)}"
+            alt="${escapeHtml(hl.label)}"
+            data-icon="${escapeHtml(hl.icon || '🎀')}"
+            data-label="${escapeHtml(hl.label)}"
+            onerror="handleHighlightThumbError(this)"
+            class="w-full h-full object-cover"
+          />
+        `;
+      } else {
+        thumbWrap.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm bg-juri-cream">${escapeHtml(hl.icon || '🎀')}</div>`;
+      }
+
+      document.getElementById('hlModalTitle').textContent = hl.label;
+      document.getElementById('hlModalCounter').textContent = `${activeHighlightSlideIdx + 1} / ${slides.length}`;
+
+      // รูปสไลด์เต็มกรอบ
+      const slideWrap = document.getElementById('hlSlideMediaWrap');
+      if (slide.image && slide.image.trim() !== '') {
+        slideWrap.innerHTML = `
+          <img
+            src="${escapeHtml(slide.image)}"
+            alt="${escapeHtml(hl.label)}"
+            data-icon="${escapeHtml(hl.icon || '🎀')}"
+            data-label="${escapeHtml(hl.label)}"
+            onerror="handleHighlightSlideError(this)"
+            class="w-full h-full object-cover"
+          />
+        `;
+      } else {
+        slideWrap.innerHTML = buildHighlightDemoMarkup(hl.icon, hl.label, true);
+      }
+
+      // ปุ่มลูกศรซ้าย-ขวา
+      const prevBtn = document.getElementById('hlPrevBtn');
+      const nextBtn = document.getElementById('hlNextBtn');
+      if (prevBtn) prevBtn.classList.toggle('hidden', activeHighlightSlideIdx <= 0);
+      if (nextBtn) nextBtn.classList.toggle('hidden', activeHighlightSlideIdx >= slides.length - 1);
+    }
+
+    function stepHighlightSlide(delta) {
+      const hl = appData.highlights.find((h) => h.id === activeHighlightId);
+      if (!hl) return;
+      const total = Array.isArray(hl.slides) && hl.slides.length > 0 ? hl.slides.length : 1;
+      const nextIdx = activeHighlightSlideIdx + delta;
+      if (nextIdx < 0) return;
+      if (nextIdx >= total) {
+        closeModal('highlightModal');
+        return;
+      }
+      activeHighlightSlideIdx = nextIdx;
+      renderHighlightSlide();
+    }
+
+    // =========================================================
+    // ส่วนที่ 4A: หน้าหลัก — หัวข้อและรูปภาพขอบมนไร้ขอบ + ปุ่มเลื่อนซ้าย-ขวาที่ขอบแถว
+    // =========================================================
+    function scrollHomeRow(secId, direction) {
+      const row = document.getElementById(`home-row-${secId}`);
+      if (!row) return;
+      const step = Math.max(row.clientWidth * 0.85, 220);
+      row.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    function renderHomeSections() {
+      const container = document.getElementById('homeSectionsContainer');
+      if (!container) return;
+
+      const sections = Array.isArray(appData.homeSections) ? appData.homeSections : [];
+      const addSectionBtnHtml = `
+        <div class="edit-only-block pt-1">
+          <button
+            type="button"
+            onclick="openQuickAddHomeSection()"
+            class="w-full py-3 rounded-[20px] border-2 border-dashed border-[#DFB3E5] bg-white/70 hover:bg-white text-xs sm:text-sm font-cute font-semibold text-[#593E66] transition-colors"
+          >
+            + เพิ่มหัวข้อหน้าหลักใหม่
+          </button>
+        </div>
+      `;
+
+      if (sections.length === 0) {
+        container.innerHTML = `
+          <div class="juri-dashed rounded-[24px] bg-white/75 p-7 text-center space-y-2">
+            <p class="font-cute font-semibold text-juri-cocoaDark">ยังไม่มีหัวข้อในหน้าหลัก</p>
+            <p class="text-xs text-juri-cocoaLight">กดเปิดโหมดแก้ไขตรงหน้าเว็บหรือระบบหลังบ้านเพื่อเพิ่มหัวข้อได้เลยค่ะ</p>
+          </div>
+          ${addSectionBtnHtml}
+        `;
+        return;
+      }
+
+      container.innerHTML = sections.map((sec) => {
+        const imgs = Array.isArray(sec.images) ? sec.images : [];
+        const hasSubtitle = Boolean(sec.subtitle && sec.subtitle.trim() !== '');
+        const subtitleDisplay = hasSubtitle
+          ? escapeHtml(sec.subtitle)
+          : (isInlineEditMode ? 'แตะเพื่อเพิ่มข้อความกำกับ (ไม่บังคับ)' : '');
+
+        const cardsHtml = imgs.map((imgObj, idx) => {
+          const hasUrl = imgObj.url && imgObj.url.trim() !== '';
+          const visualHtml = hasUrl
+            ? `<img
+                 src="${escapeHtml(imgObj.url)}"
+                 alt="${escapeHtml(imgObj.label || sec.title)}"
+                 data-label="${escapeHtml(imgObj.label || sec.title)}"
+                 data-large="false"
+                 onerror="handleHomeImgError(this)"
+                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+               />`
+            : buildHomeDemoMarkup(imgObj.label || sec.title, false);
+
+          return `
+            <div class="shrink-0 w-[calc(50%-6px)] sm:w-[calc(50%-8px)] snap-start">
+              <button
+                type="button"
+                onclick="if (isInlineEditMode) { openQuickEditHomeImage('${escapeHtml(sec.id)}', ${idx}); } else { openImageLightbox('${escapeHtml(sec.id)}', ${idx}); }"
+                class="relative w-full aspect-square rounded-[20px] overflow-hidden block shadow-[0_8px_22px_-12px_rgba(114,72,134,0.25)] hover:shadow-[0_12px_26px_-12px_rgba(164,96,184,0.34)] transition-all group focus:outline-none"
+                aria-label="ดูรูปภาพ ${escapeHtml(imgObj.label || sec.title)}"
+              >
+                ${visualHtml}
+                <span class="edit-only absolute top-2.5 right-2.5 items-center gap-1 text-[10px] font-cute font-semibold px-2.5 py-1 rounded-full bg-[#473152]/90 text-white shadow">
+                  ✎ แก้ไขรูป
+                </span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="space-y-2.5">
+            <!-- หัวข้อหมวดหมู่ -->
+            <div class="flex items-start justify-between gap-2 px-1">
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <h2
+                  data-inline-editable="true"
+                  data-home-sec-title="${escapeHtml(sec.id)}"
+                  contenteditable="${isInlineEditMode ? 'true' : 'false'}"
+                  class="font-cute font-bold text-base sm:text-[17px] text-[#593E66] leading-snug"
+                >
+                  ${escapeHtml(sec.title)}
+                </h2>
+                ${(hasSubtitle || isInlineEditMode) ? `
+                  <p
+                    data-inline-editable="true"
+                    data-home-sec-subtitle="${escapeHtml(sec.id)}"
+                    contenteditable="${isInlineEditMode ? 'true' : 'false'}"
+                    class="text-[11px] sm:text-xs ${hasSubtitle ? 'text-juri-cocoaLight' : 'text-juri-cocoaLight/55 italic'} leading-snug"
+                  >
+                    ${subtitleDisplay}
+                  </p>
+                ` : ''}
+              </div>
+
+              <!-- ปุ่มจัดการหัวข้อเฉพาะในโหมดแก้ไขตรงหน้าเว็บ -->
+              <div class="edit-only items-center gap-1 shrink-0 pt-0.5">
+                <button
+                  type="button"
+                  onclick="openQuickAddHomeImage('${escapeHtml(sec.id)}')"
+                  class="text-[10px] font-cute font-semibold px-2.5 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark transition-colors"
+                >
+                  + เพิ่มรูป
+                </button>
+                <button
+                  type="button"
+                  onclick="openQuickEditHomeSection('${escapeHtml(sec.id)}')"
+                  class="text-[10px] font-cute font-semibold px-2.5 py-1 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                >
+                  ตั้งค่า/ลบ
+                </button>
+              </div>
+            </div>
+
+            <!-- แถวรูปภาพขอบมนไร้ขอบ พร้อมปุ่มเลื่อนซ้าย-ขวาที่ขอบซ้ายและขอบขวาของแถว -->
+            <div class="relative">
+              <div
+                id="home-row-${escapeHtml(sec.id)}"
+                class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth"
+              >
+                ${imgs.length > 0 ? cardsHtml : `
+                  <div class="w-full py-6 rounded-[20px] bg-white/60 text-center text-xs text-juri-cocoaLight">
+                    ยังไม่มีรูปภาพในหัวข้อนี้
+                  </div>
+                `}
+              </div>
+
+              ${imgs.length >= 2 ? `
+                <!-- ปุ่มเลื่อนซ้ายขอบซ้ายของแถว -->
+                <button
+                  type="button"
+                  onclick="scrollHomeRow('${escapeHtml(sec.id)}', -1)"
+                  aria-label="เลื่อนดูรูปก่อนหน้าในหมวด ${escapeHtml(sec.title)}"
+                  class="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/88 hover:bg-white border border-white/95 text-[#593E66] shadow-md flex items-center justify-center text-lg leading-none backdrop-blur-[2px] active:scale-90 transition-all"
+                >
+                  ‹
+                </button>
+                <!-- ปุ่มเลื่อนขวาขอบขวาของแถว -->
+                <button
+                  type="button"
+                  onclick="scrollHomeRow('${escapeHtml(sec.id)}', 1)"
+                  aria-label="เลื่อนดูรูปถัดไปในหมวด ${escapeHtml(sec.title)}"
+                  class="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/88 hover:bg-white border border-white/95 text-[#593E66] shadow-md flex items-center justify-center text-lg leading-none backdrop-blur-[2px] active:scale-90 transition-all"
+                >
+                  ›
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('') + addSectionBtnHtml;
+
+      if (isInlineEditMode) {
+        bindInlineHomeEditableEvents();
+      }
+    }
+
+    function openImageLightbox(secId, imgIdx) {
+      activeLightboxSectionId = secId;
+      activeLightboxImageIdx = imgIdx;
+      renderLightboxContent();
+      openModal('imageLightboxModal');
+    }
+
+    function renderLightboxContent() {
+      const sec = appData.homeSections.find((s) => s.id === activeLightboxSectionId);
+      if (!sec || !Array.isArray(sec.images) || sec.images.length === 0) return;
+
+      if (activeLightboxImageIdx < 0) activeLightboxImageIdx = 0;
+      if (activeLightboxImageIdx >= sec.images.length) activeLightboxImageIdx = sec.images.length - 1;
+
+      const imgObj = sec.images[activeLightboxImageIdx];
+      document.getElementById('lightboxSectionTitle').textContent = sec.title;
+      document.getElementById('lightboxImageLabel').textContent = imgObj.label || sec.title;
+      document.getElementById('lightboxCounter').textContent = `รูปที่ ${activeLightboxImageIdx + 1} / ${sec.images.length}`;
+
+      const wrap = document.getElementById('lightboxMediaWrap');
+      if (imgObj.url && imgObj.url.trim() !== '') {
+        wrap.innerHTML = `
+          <img
+            src="${escapeHtml(imgObj.url)}"
+            alt="${escapeHtml(imgObj.label || sec.title)}"
+            data-label="${escapeHtml(imgObj.label || sec.title)}"
+            data-large="true"
+            onerror="handleHomeImgError(this)"
+            class="w-full h-full object-cover"
+          />
+        `;
+      } else {
+        wrap.innerHTML = buildHomeDemoMarkup(imgObj.label || sec.title, true);
+      }
+
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', activeLightboxImageIdx <= 0);
+      document.getElementById('lightboxNextBtn').classList.toggle('hidden', activeLightboxImageIdx >= sec.images.length - 1);
+    }
+
+    function stepLightboxImage(delta) {
+      const sec = appData.homeSections.find((s) => s.id === activeLightboxSectionId);
+      if (!sec || !Array.isArray(sec.images)) return;
+      const nextIdx = activeLightboxImageIdx + delta;
+      if (nextIdx < 0 || nextIdx >= sec.images.length) return;
+      activeLightboxImageIdx = nextIdx;
+      renderLightboxContent();
+    }
+
+    // =========================================================
+    // ส่วนที่ 4B & 5: กริดรายการรหัสเช่า / ขายรหัส และหน้าต่างแสดงรูปขยาย
+    // =========================================================
+    function getStatusBadge(status) {
+      if (status === 'new') {
+        return {
+          text: 'ไอดีใหม่',
+          cls: 'bg-[#EDE0FC]/95 text-[#5D379E] border-[#C9AEF2]'
+        };
+      }
+      return {
+        text: 'แนะนำ',
+        cls: 'bg-[#FDE2F2]/95 text-[#A63A7A] border-[#F0AED6]'
+      };
+    }
+
+    function buildItemVisualHtml(item, isLarge = false) {
+      const badgeLabel = getStatusBadge(item.status).text;
+      if (item.image && item.image.trim() !== '') {
+        return `
+          <img
+            src="${escapeHtml(item.image)}"
+            alt="${escapeHtml(badgeLabel)}"
+            data-code="${escapeHtml(badgeLabel)}"
+            data-large="${isLarge ? 'true' : 'false'}"
+            onerror="handleItemImgError(this)"
+            class="w-full h-full object-cover"
+          />
+        `;
+      }
+      return buildDemoPlaceholderMarkup(badgeLabel, isLarge);
+    }
+
+    function getCurrentMoreIdUrl() {
+      return activeTab === 'sell'
+        ? (appData.shop.sellMoreUrl || '')
+        : (appData.shop.rentMoreUrl || '');
+    }
+
+    function handleMoreIdLinkClick(event) {
+      if (isInlineEditMode) {
+        event.preventDefault();
+        openQuickEditMoreIdLink();
+        return;
+      }
+      const url = normalizeContactUrl(getCurrentMoreIdUrl());
+      if (!url) {
+        event.preventDefault();
+        showToast('ยังไม่ได้ใส่ลิงก์ปุ่ม "ดูไอดีเพิ่มเติม" (ตั้งค่าได้ในโหมดแก้ไขหรือหลังบ้าน)');
+      }
+    }
+
+    function renderItemsGrid() {
+      const grid = document.getElementById('itemsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const moreLinkBtn = document.getElementById('moreIdLinkBtn');
+      if (!grid) return;
+
+      // อัปเดตลิงก์ของปุ่ม "ดูไอดีเพิ่มเติม" ให้ตรงกับหน้าปัจจุบัน (รหัสเช่า / ขายรหัส)
+      if (moreLinkBtn) {
+        const href = normalizeContactUrl(getCurrentMoreIdUrl());
+        moreLinkBtn.setAttribute('href', href || '#');
+        if (href && !isInlineEditMode) {
+          moreLinkBtn.setAttribute('target', '_blank');
+          moreLinkBtn.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          moreLinkBtn.removeAttribute('target');
+          moreLinkBtn.removeAttribute('rel');
+        }
+      }
+
+      const filtered = appData.items.filter((item) => {
+        return activeTab === 'rent'
+          ? item.type === 'rent'
+          : activeTab === 'sell'
+            ? item.type === 'sell'
+            : true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((item) => {
+        const statusInfo = getStatusBadge(item.status);
+        return `
+          <article
+            onclick="if (isInlineEditMode) { openQuickEditItem('${escapeHtml(item.id)}'); } else { openItemDetail('${escapeHtml(item.id)}'); }"
+            class="juri-card-soft rounded-[22px] overflow-hidden cursor-pointer group"
+          >
+            <!-- การ์ดสินค้าแสดงเฉพาะรูปภาพเต็มกรอบและป้ายแท็ก (แนะนำ / ไอดีใหม่) -->
+            <div class="relative aspect-square w-full bg-juri-cream overflow-hidden">
+              ${buildItemVisualHtml(item, false)}
+
+              <!-- ป้ายแท็กขนาดใหญ่คมชัดมุมซ้ายบน -->
+              <span class="absolute top-2.5 left-2.5 text-xs sm:text-[13px] font-cute font-bold px-3.5 py-1 rounded-full border shadow-sm backdrop-blur-[2px] ${statusInfo.cls}">
+                ${statusInfo.text}
+              </span>
+
+              <!-- ปุ่มแก้ไขบนการ์ด (แสดงเฉพาะโหมดแก้ไขตรงหน้าเว็บ) -->
+              <span class="edit-only absolute top-2.5 right-2.5 items-center gap-1 text-[10px] font-cute font-semibold px-2.5 py-1 rounded-full bg-[#473152]/90 text-white shadow">
+                ✎ แก้ไข
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openItemDetail(itemId) {
+      const item = appData.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const statusInfo = getStatusBadge(item.status);
+      document.getElementById('detailMediaWrap').innerHTML = buildItemVisualHtml(item, true);
+      document.getElementById('detailBadgesWrap').innerHTML = `
+        <span class="text-xs sm:text-[13px] font-cute font-bold px-3.5 py-1 rounded-full border shadow-sm backdrop-blur-[2px] ${statusInfo.cls}">
+          ${statusInfo.text}
+        </span>
+      `;
+
+      openModal('detailModal');
+    }
+
+    // =========================================================
+    // ส่วนช่องทางการติดต่อด้านล่างสุด (แบบเชื่อมลิงก์โดยตรง)
+    // =========================================================
+    function getContactStyleAndIcon(type) {
+      const icons = {
+        line: {
+          wrap: 'bg-[#E9F9EE] border-[#C5ECD1] hover:bg-[#DBF5E3]',
+          svg: `<svg class="w-5 h-5 text-[#2D9B59]" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>`
+        },
+        facebook: {
+          wrap: 'bg-[#E9F4FC] border-[#C6E2F7] hover:bg-[#DBEEFA]',
+          svg: `<svg class="w-5 h-5 text-[#3B76C4]" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>`
+        },
+        instagram: {
+          wrap: 'bg-[#FCEEF5] border-[#F4CCE0] hover:bg-[#F9E1EE]',
+          svg: `<svg class="w-5 h-5 text-[#C85A8E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+        },
+        tiktok: {
+          wrap: 'bg-[#F3EBFC] border-[#DFCEF7] hover:bg-[#EAE0FA]',
+          svg: `<svg class="w-5 h-5 text-[#654B6E]" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
+        },
+        link: {
+          wrap: 'bg-[#F3EEFC] border-[#DDD0F4] hover:bg-[#E9E0FA]',
+          svg: `<svg class="w-5 h-5 text-[#7D63B0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`
+        }
+      };
+      return icons[type] || icons.link;
+    }
+
+    function normalizeContactUrl(rawVal) {
+      const cleaned = String(rawVal || '').trim();
+      if (!cleaned) return '';
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(cleaned)) return cleaned;
+      if (/^[\w-]+(\.[\w-]+)+/.test(cleaned)) return `https://${cleaned}`;
+      return '';
+    }
+
+    function renderContacts() {
+      const container = document.getElementById('contactsContainer');
+      if (!container) return;
+      const list = Array.isArray(appData.contacts) ? appData.contacts : [];
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-juri-cocoaLight py-1">ยังไม่มีช่องทางการติดต่อ</p>`;
+        return;
+      }
+      container.innerHTML = list.map((ct) => {
+        const styleInfo = getContactStyleAndIcon(ct.type);
+        const href = normalizeContactUrl(ct.value);
+        return `
+          <a
+            href="${escapeHtml(href || '#')}"
+            ${href && !isInlineEditMode ? 'target="_blank" rel="noopener noreferrer"' : ''}
+            onclick="handleContactItemClick(event, '${escapeHtml(ct.id)}')"
+            aria-label="ติดต่อทาง ${escapeHtml(ct.name)}"
+            class="group flex flex-col items-center gap-1.5 focus:outline-none relative"
+          >
+            <span class="relative w-11 h-11 rounded-full border flex items-center justify-center text-juri-cocoa group-hover:scale-105 group-active:scale-95 transition-all shadow-xs ${styleInfo.wrap}">
+              ${styleInfo.svg}
+              <span class="edit-only absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#473152] text-white text-[9px] items-center justify-center shadow">
+                ✎
+              </span>
+            </span>
+            <span class="text-[11px] font-medium text-juri-cocoaLight group-hover:text-juri-cocoaDark transition-colors">
+              ${escapeHtml(ct.name)}
+            </span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function handleContactItemClick(event, contactId) {
+      if (isInlineEditMode) {
+        event.preventDefault();
+        openQuickEditContactItem(contactId);
+        return;
+      }
+      const ct = (appData.contacts || []).find((c) => c.id === contactId);
+      const href = ct ? normalizeContactUrl(ct.value) : '';
+      if (!href) {
+        event.preventDefault();
+        showToast('ยังไม่ได้ใส่ลิงก์ช่องทางนี้ (ตั้งค่าได้ในโหมดแก้ไขหรือหลังบ้าน)');
+      }
+    }
+
+    // =========================================================
+    // โหมดแก้ไขตรงจากหน้าเว็บ (Direct On-Page Editing)
+    // =========================================================
+    function setInlineEditMode(enabled) {
+      isInlineEditMode = Boolean(enabled);
+      document.body.classList.toggle('inline-edit-mode', isInlineEditMode);
+
+      const bar = document.getElementById('inlineEditBar');
+      if (bar) bar.classList.toggle('hidden', !isInlineEditMode);
+
+      const toggleBtn = document.getElementById('toggleInlineEditBtn');
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isInlineEditMode
+          ? '<span>✓ ปิดโหมดแก้ไขตรงหน้าเว็บ</span>'
+          : '<span>✎ แก้ไขตรงหน้าเว็บ</span>';
+      }
+
+      const nameEl = document.getElementById('shopNameText');
+      const sloganEl = document.getElementById('shopSloganText');
+      if (nameEl) nameEl.contentEditable = isInlineEditMode ? 'true' : 'false';
+      if (sloganEl) sloganEl.contentEditable = isInlineEditMode ? 'true' : 'false';
+
+      renderAll();
+
+      if (isInlineEditMode) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('เปิดโหมดแก้ไขตรงหน้าเว็บแล้ว แตะข้อความหรือรูปเพื่อแก้ได้ทันที');
+      } else {
+        showToast('ปิดโหมดแก้ไขตรงหน้าเว็บแล้ว');
+      }
+    }
+
+    function toggleInlineEditMode() {
+      setInlineEditMode(!isInlineEditMode);
+    }
+
+    function openFullAdminFromBar() {
+      openAdminModal('items');
+    }
+
+    function bindInlineHomeEditableEvents() {
+      document.querySelectorAll('[data-home-sec-title]').forEach((el) => {
+        el.onblur = () => {
+          const secId = el.getAttribute('data-home-sec-title');
+          const sec = appData.homeSections.find((s) => s.id === secId);
+          if (!sec) return;
+          const val = el.textContent.trim();
+          if (val && val !== sec.title) {
+            sec.title = val;
+            saveData();
+            showToast('อัปเดตชื่อหัวข้อเรียบร้อยแล้ว');
+          } else if (!val) {
+            el.textContent = sec.title;
+          }
+        };
+        el.onkeydown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            el.blur();
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-home-sec-subtitle]').forEach((el) => {
+        el.onfocus = () => {
+          const secId = el.getAttribute('data-home-sec-subtitle');
+          const sec = appData.homeSections.find((s) => s.id === secId);
+          if (sec && (!sec.subtitle || sec.subtitle.trim() === '')) {
+            el.textContent = '';
+          }
+        };
+        el.onblur = () => {
+          const secId = el.getAttribute('data-home-sec-subtitle');
+          const sec = appData.homeSections.find((s) => s.id === secId);
+          if (!sec) return;
+          const raw = el.textContent.trim();
+          const cleaned = raw === 'แตะเพื่อเพิ่มข้อความกำกับ (ไม่บังคับ)' ? '' : raw;
+          if (cleaned !== (sec.subtitle || '')) {
+            sec.subtitle = cleaned;
+            saveData();
+            showToast('อัปเดตข้อความกำกับเรียบร้อยแล้ว');
+          }
+          renderHomeSections();
+        };
+        el.onkeydown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            el.blur();
+          }
+        };
+      });
+    }
+
+    function openQuickEditModal({ title, fieldsHtml, onSubmit, onDelete = null, deleteLabel = 'ลบรายการนี้' }) {
+      document.getElementById('quickEditTitle').textContent = title;
+      document.getElementById('quickEditFields').innerHTML = fieldsHtml;
+      quickEditSubmitHandler = onSubmit;
+      quickEditDeleteHandler = onDelete;
+
+      const delBtn = document.getElementById('quickEditDeleteBtn');
+      if (delBtn) {
+        if (typeof onDelete === 'function') {
+          delBtn.textContent = deleteLabel;
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
+      }
+      openModal('quickEditModal');
+    }
+
+    // ตัวช่วยสำหรับช่องนำเข้ารูปใน Quick Edit Modal
+    async function handleQuickSingleImageUpload(event, fallbackIcon = '🖼️') {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        qeSingleImageDraft = await processGalleryImageFile(file);
+        const previewEl = document.getElementById('qeSingleImgPreview');
+        const statusEl = document.getElementById('qeSingleImgStatus');
+        const clearBtn = document.getElementById('qeSingleImgClearBtn');
+        if (previewEl) previewEl.innerHTML = renderPickerPreviewHtml(qeSingleImageDraft, fallbackIcon);
+        if (statusEl) statusEl.textContent = getPickerStatusLabel(qeSingleImageDraft);
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        showToast('นำเข้ารูปจากคลังเรียบร้อยแล้ว กด "บันทึกทันที" เพื่อใช้งาน');
+      } catch (err) {
+        showToast(err.message || 'ไม่สามารถนำเข้ารูปภาพได้');
+      }
+    }
+
+    function clearQuickSingleImage(fallbackIcon = '🖼️') {
+      qeSingleImageDraft = '';
+      const previewEl = document.getElementById('qeSingleImgPreview');
+      const statusEl = document.getElementById('qeSingleImgStatus');
+      const clearBtn = document.getElementById('qeSingleImgClearBtn');
+      if (previewEl) previewEl.innerHTML = renderPickerPreviewHtml('', fallbackIcon);
+      if (statusEl) statusEl.textContent = getPickerStatusLabel('');
+      if (clearBtn) clearBtn.classList.add('hidden');
+    }
+
+    function openQuickEditShopMedia(kind) {
+      const isLogo = kind === 'logo';
+      qeSingleImageDraft = isLogo ? (appData.shop.logo || '') : (appData.shop.banner || '');
+      const previewShape = isLogo ? 'w-16 h-16 rounded-full' : 'w-28 h-16 rounded-xl';
+      openQuickEditModal({
+        title: isLogo ? 'เปลี่ยนรูปโลโก้ร้าน' : 'เปลี่ยนรูปแบนเนอร์ร้าน',
+        fieldsHtml: `
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1.5">เลือกรูปภาพจากคลัง</label>
+            <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-3">
+              <div id="qeSingleImgPreview" class="${previewShape} overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0">
+                ${renderPickerPreviewHtml(qeSingleImageDraft, '🖼️')}
+              </div>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <p id="qeSingleImgStatus" class="text-[11px] text-juri-cocoaLight truncate">${getPickerStatusLabel(qeSingleImageDraft)}</p>
+                <label class="inline-flex items-center gap-1.5 text-xs font-cute font-semibold px-3.5 py-1.5 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                  <span>📁 เลือกรูปจากคลัง</span>
+                  <input type="file" accept="image/*" onchange="handleQuickSingleImageUpload(event, '🖼️')" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `,
+        onSubmit: () => {
+          if (!qeSingleImageDraft) {
+            showToast('กรุณาเลือกรูปภาพจากคลังก่อนบันทึกค่ะ');
+            return;
+          }
+          if (isLogo) appData.shop.logo = qeSingleImageDraft;
+          else appData.shop.banner = qeSingleImageDraft;
+          saveData();
+          renderShopHeaderAndBanner();
+          closeModal('quickEditModal');
+          showToast(isLogo ? 'เปลี่ยนรูปโลโก้เรียบร้อยแล้ว' : 'เปลี่ยนรูปแบนเนอร์เรียบร้อยแล้ว');
+        }
+      });
+    }
+
+    function renderQuickHighlightSlidesDraft() {
+      const wrap = document.getElementById('qeHlSlidesGrid');
+      if (!wrap) return;
+      if (qeHighlightSlidesDraft.length === 0) {
+        wrap.innerHTML = `<p class="col-span-3 text-[11px] text-juri-cocoaLight text-center py-3 bg-[#FAF4FD] rounded-xl border border-[#EAD5EF]">ยังไม่มีรูปสไลด์ กดปุ่ม "+ นำเข้ารูปสไลด์จากคลัง" ด้านล่างได้เลย</p>`;
+        return;
+      }
+      wrap.innerHTML = qeHighlightSlidesDraft.map((imgUrl, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF]">
+          ${renderPickerPreviewHtml(imgUrl, '✨')}
+          <button
+            type="button"
+            onclick="removeQuickHighlightSlide(${idx})"
+            aria-label="ลบรูปสไลด์นี้"
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#473152]/85 hover:bg-[#473152] text-white text-[10px] flex items-center justify-center shadow"
+          >
+            ✕
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function handleQuickHighlightCoverUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        qeHighlightCoverDraft = await processGalleryImageFile(file, 600, 0.8);
+        const previewEl = document.getElementById('qeHlCoverPreview');
+        const statusEl = document.getElementById('qeHlCoverStatus');
+        const clearBtn = document.getElementById('qeHlCoverClearBtn');
+        if (previewEl) previewEl.innerHTML = renderPickerPreviewHtml(qeHighlightCoverDraft, '🎀');
+        if (statusEl) statusEl.textContent = getPickerStatusLabel(qeHighlightCoverDraft);
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        showToast('นำเข้ารูปปกไฮไลท์จากคลังแล้ว');
+      } catch (err) {
+        showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+      }
+    }
+
+    function clearQuickHighlightCover() {
+      qeHighlightCoverDraft = '';
+      const previewEl = document.getElementById('qeHlCoverPreview');
+      const statusEl = document.getElementById('qeHlCoverStatus');
+      const clearBtn = document.getElementById('qeHlCoverClearBtn');
+      if (previewEl) previewEl.innerHTML = renderPickerPreviewHtml('', '🎀');
+      if (statusEl) statusEl.textContent = getPickerStatusLabel('');
+      if (clearBtn) clearBtn.classList.add('hidden');
+    }
+
+    async function handleQuickHighlightSlidesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+      let addedCount = 0;
+      for (const file of files) {
+        try {
+          const dataUrl = await processGalleryImageFile(file, 900, 0.78);
+          qeHighlightSlidesDraft.push(dataUrl);
+          addedCount += 1;
+        } catch (err) {
+          // ข้ามไฟล์ที่ไม่ใช่รูป
+        }
+      }
+      renderQuickHighlightSlidesDraft();
+      if (addedCount > 0) showToast(`นำเข้ารูปสไลด์จากคลังเพิ่ม ${addedCount} รูปแล้ว`);
+    }
+
+    function removeQuickHighlightSlide(idx) {
+      qeHighlightSlidesDraft.splice(idx, 1);
+      renderQuickHighlightSlidesDraft();
+    }
+
+    function openQuickAddHighlight() {
+      openQuickEditHighlight(null);
+    }
+
+    function openQuickEditHighlight(hlId) {
+      const existing = hlId ? appData.highlights.find((h) => h.id === hlId) : null;
+      qeHighlightCoverDraft = existing ? (existing.coverImage || '') : '';
+      qeHighlightSlidesDraft = existing
+        ? (existing.slides || []).map((s) => s.image || '').filter(Boolean)
+        : [];
+
+      openQuickEditModal({
+        title: existing ? `แก้ไขไฮไลท์: ${existing.label}` : '+ เพิ่มไฮไลท์ใหม่',
+        fieldsHtml: `
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ชื่อไฮไลท์ *</label>
+              <input id="qeHlLabel" type="text" required value="${escapeHtml(existing ? existing.label : '')}" placeholder="เช่น โปรโมชั่น" class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">อีโมจิ</label>
+              <input id="qeHlIcon" type="text" value="${escapeHtml(existing ? existing.icon : '🎀')}" class="w-full text-sm text-center px-3 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปปกวงกลม (นำเข้าจากคลัง)</label>
+            <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+              <div id="qeHlCoverPreview" class="w-12 h-12 rounded-full overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0">
+                ${renderPickerPreviewHtml(qeHighlightCoverDraft, existing ? existing.icon : '🎀')}
+              </div>
+              <div class="flex-1 min-w-0 space-y-1">
+                <p id="qeHlCoverStatus" class="text-[11px] text-juri-cocoaLight truncate">${getPickerStatusLabel(qeHighlightCoverDraft)}</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label class="inline-flex items-center gap-1 text-xs font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                    <span>📁 เลือกรูปปกจากคลัง</span>
+                    <input type="file" accept="image/*" onchange="handleQuickHighlightCoverUpload(event)" class="hidden" />
+                  </label>
+                  <button
+                    type="button"
+                    id="qeHlCoverClearBtn"
+                    onclick="clearQuickHighlightCover()"
+                    class="${qeHighlightCoverDraft ? '' : 'hidden'} text-[11px] px-2.5 py-1 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                  >
+                    ลบรูป
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-medium text-juri-cocoa">รูปสไลด์ด้านใน (เลือกหลายรูปได้)</label>
+              <label class="inline-flex items-center gap-1 text-[11px] font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                <span>+ นำเข้ารูปสไลด์จากคลัง</span>
+                <input type="file" accept="image/*" multiple onchange="handleQuickHighlightSlidesUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="qeHlSlidesGrid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        `,
+        onSubmit: () => {
+          const label = document.getElementById('qeHlLabel').value.trim();
+          const icon = document.getElementById('qeHlIcon').value.trim() || '🎀';
+          const coverImage = qeHighlightCoverDraft;
+          const slides = qeHighlightSlidesDraft.length > 0
+            ? qeHighlightSlidesDraft.map((url) => ({ image: url, caption: '' }))
+            : [{ image: coverImage, caption: '' }];
+
+          if (!label) {
+            showToast('กรุณากรอกชื่อไฮไลท์ค่ะ');
+            return;
+          }
+
+          if (existing) {
+            existing.label = label;
+            existing.icon = icon;
+            existing.coverImage = coverImage;
+            existing.slides = slides;
+            showToast('อัปเดตไฮไลท์เรียบร้อยแล้ว');
+          } else {
+            appData.highlights.push({
+              id: `hl-${Date.now()}`,
+              label,
+              icon,
+              coverImage,
+              slides,
+              ringClass: HIGHLIGHT_RING_PALETTE[appData.highlights.length % HIGHLIGHT_RING_PALETTE.length]
+            });
+            showToast('เพิ่มไฮไลท์ใหม่เรียบร้อยแล้ว');
+          }
+          saveData();
+          renderHighlights();
+          closeModal('quickEditModal');
+        },
+        onDelete: existing ? () => {
+          openConfirm('ลบไฮไลท์?', `ต้องการลบไฮไลท์ "${existing.label}" ใช่ไหมคะ?`, () => {
+            appData.highlights = appData.highlights.filter((h) => h.id !== existing.id);
+            saveData();
+            renderHighlights();
+            closeModal('quickEditModal');
+            showToast(`ลบไฮไลท์ "${existing.label}" แล้ว`);
+          });
+        } : null,
+        deleteLabel: 'ลบไฮไลท์นี้'
+      });
+      renderQuickHighlightSlidesDraft();
+    }
+
+    function openQuickAddHomeSection() {
+      openQuickEditHomeSection(null);
+    }
+
+    function openQuickEditHomeSection(secId) {
+      const existing = secId ? appData.homeSections.find((s) => s.id === secId) : null;
+      openQuickEditModal({
+        title: existing ? 'แก้ไขหัวข้อหน้าหลัก' : '+ เพิ่มหัวข้อหน้าหลักใหม่',
+        fieldsHtml: `
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1">ชื่อหัวข้อ *</label>
+            <input id="qeSecTitle" type="text" required value="${escapeHtml(existing ? existing.title : '')}" placeholder="เช่น รีวิวลูกค้า / โปรโมชั่นใหม่" class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1">ข้อความกำกับใต้หัวข้อ (ไม่บังคับ)</label>
+            <input id="qeSecSub" type="text" value="${escapeHtml(existing ? (existing.subtitle || '') : '')}" placeholder="เช่น ( สอบถามก่อนโอนทุกครั้ง )" class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+        `,
+        onSubmit: () => {
+          const title = document.getElementById('qeSecTitle').value.trim();
+          const subtitle = document.getElementById('qeSecSub').value.trim();
+          if (!title) {
+            showToast('กรุณากรอกชื่อหัวข้อค่ะ');
+            return;
+          }
+          if (existing) {
+            existing.title = title;
+            existing.subtitle = subtitle;
+            showToast('อัปเดตหัวข้อหน้าหลักแล้ว');
+          } else {
+            appData.homeSections.push({
+              id: `sec-${Date.now()}`,
+              title,
+              subtitle,
+              images: [
+                { label: `${title} 1`, url: '' },
+                { label: `${title} 2`, url: '' }
+              ]
+            });
+            showToast('เพิ่มหัวข้อหน้าหลักใหม่แล้ว');
+          }
+          saveData();
+          renderHomeSections();
+          closeModal('quickEditModal');
+        },
+        onDelete: existing ? () => {
+          openConfirm('ลบหัวข้อหน้าหลัก?', `ต้องการลบหัวข้อ "${existing.title}" และรูปทั้งหมดในหัวข้อนี้ใช่ไหมคะ?`, () => {
+            appData.homeSections = appData.homeSections.filter((s) => s.id !== existing.id);
+            saveData();
+            renderHomeSections();
+            closeModal('quickEditModal');
+            showToast(`ลบหัวข้อ "${existing.title}" แล้ว`);
+          });
+        } : null,
+        deleteLabel: 'ลบหัวข้อนี้'
+      });
+    }
+
+    function openQuickAddHomeImage(secId) {
+      openQuickEditHomeImage(secId, -1);
+    }
+
+    function openQuickEditHomeImage(secId, imgIdx) {
+      const sec = appData.homeSections.find((s) => s.id === secId);
+      if (!sec) return;
+      const isEdit = imgIdx >= 0 && sec.images[imgIdx];
+      const existing = isEdit ? sec.images[imgIdx] : null;
+      qeSingleImageDraft = existing ? (existing.url || '') : '';
+
+      openQuickEditModal({
+        title: isEdit ? `แก้ไขรูปใน "${sec.title}"` : `+ เพิ่มรูปใน "${sec.title}"`,
+        fieldsHtml: `
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1">คำอธิบายรูป (แสดงเมื่อกดขยายดู)</label>
+            <input id="qeHomeImgLabel" type="text" value="${escapeHtml(existing ? existing.label : '')}" placeholder="เช่น รูปที่ ${(sec.images || []).length + 1}" class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปภาพ (นำเข้าจากคลัง)</label>
+            <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+              <div id="qeSingleImgPreview" class="w-16 h-16 rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0">
+                ${renderPickerPreviewHtml(qeSingleImageDraft, '🍮')}
+              </div>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <p id="qeSingleImgStatus" class="text-[11px] text-juri-cocoaLight truncate">${getPickerStatusLabel(qeSingleImageDraft)}</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label class="inline-flex items-center gap-1 text-xs font-cute font-semibold px-3.5 py-1.5 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                    <span>📁 เลือกรูปจากคลัง</span>
+                    <input type="file" accept="image/*" onchange="handleQuickSingleImageUpload(event, '🍮')" class="hidden" />
+                  </label>
+                  <button
+                    type="button"
+                    id="qeSingleImgClearBtn"
+                    onclick="clearQuickSingleImage('🍮')"
+                    class="${qeSingleImageDraft ? '' : 'hidden'} text-[11px] px-2.5 py-1.5 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                  >
+                    ลบรูป
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        onSubmit: () => {
+          const label = document.getElementById('qeHomeImgLabel').value.trim() || sec.title;
+          const url = qeSingleImageDraft;
+          if (isEdit) {
+            sec.images[imgIdx] = { label, url };
+            showToast('อัปเดตรูปภาพเรียบร้อยแล้ว');
+          } else {
+            sec.images.push({ label, url });
+            showToast('เพิ่มรูปภาพใหม่เรียบร้อยแล้ว');
+          }
+          saveData();
+          renderHomeSections();
+          closeModal('quickEditModal');
+        },
+        onDelete: isEdit ? () => {
+          openConfirm('ลบรูปภาพนี้?', 'ต้องการลบรูปนี้ออกจากหัวข้อใช่ไหมคะ?', () => {
+            sec.images.splice(imgIdx, 1);
+            saveData();
+            renderHomeSections();
+            closeModal('quickEditModal');
+            showToast('ลบรูปภาพเรียบร้อยแล้ว');
+          });
+        } : null,
+        deleteLabel: 'ลบรูปนี้'
+      });
+    }
+
+    function openQuickAddItem() {
+      openQuickEditItem(null);
+    }
+
+    function openQuickEditMoreIdLink() {
+      const isSell = activeTab === 'sell';
+      const currentVal = isSell ? (appData.shop.sellMoreUrl || '') : (appData.shop.rentMoreUrl || '');
+      openQuickEditModal({
+        title: isSell ? 'แก้ไขลิงก์ "ดูไอดีเพิ่มเติม Click" (ขายรหัส)' : 'แก้ไขลิงก์ "ดูไอดีเพิ่มเติม Click" (รหัสเช่า)',
+        fieldsHtml: `
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1">ลิงก์ปลายทาง (URL) *</label>
+            <input id="qeMoreIdUrl" type="url" required value="${escapeHtml(currentVal)}" placeholder="เช่น https://line.me/... หรือ https://facebook.com/..." class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+        `,
+        onSubmit: () => {
+          const rawUrl = document.getElementById('qeMoreIdUrl').value.trim();
+          const url = normalizeContactUrl(rawUrl);
+          if (!url) {
+            showToast('กรุณากรอกลิงก์ (https://...) ให้ถูกต้องค่ะ');
+            return;
+          }
+          if (isSell) appData.shop.sellMoreUrl = url;
+          else appData.shop.rentMoreUrl = url;
+          saveData();
+          renderItemsGrid();
+          closeModal('quickEditModal');
+          showToast('บันทึกลิงก์ปุ่ม "ดูไอดีเพิ่มเติม Click" เรียบร้อยแล้ว');
+        }
+      });
+    }
+
+    function openQuickEditItem(itemId) {
+      const existing = itemId ? appData.items.find((i) => i.id === itemId) : null;
+      const defaultType = existing ? existing.type : (activeTab === 'sell' ? 'sell' : 'rent');
+      const currentStatus = existing && existing.status === 'new' ? 'new' : 'recommended';
+      qeSingleImageDraft = existing ? (existing.image || '') : '';
+
+      openQuickEditModal({
+        title: existing ? 'แก้ไขการ์ดไอดี' : '+ เพิ่มการ์ดไอดีใหม่',
+        fieldsHtml: `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ประเภท</label>
+              <select id="qeItemType" class="w-full text-sm px-3 py-2.5 rounded-2xl bg-white border border-[#E5CCE9]">
+                <option value="rent" ${defaultType === 'rent' ? 'selected' : ''}>รหัสเช่า</option>
+                <option value="sell" ${defaultType === 'sell' ? 'selected' : ''}>ขายรหัส</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ป้ายแท็ก</label>
+              <select id="qeItemStatus" class="w-full text-sm px-3 py-2.5 rounded-2xl bg-white border border-[#E5CCE9]">
+                <option value="recommended" ${currentStatus === 'recommended' ? 'selected' : ''}>แนะนำ</option>
+                <option value="new" ${currentStatus === 'new' ? 'selected' : ''}>ไอดีใหม่</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1.5">รูปภาพไอดี (นำเข้าจากคลัง)</label>
+            <div class="flex items-center gap-3 bg-white border border-[#E5CCE9] rounded-2xl p-2.5">
+              <div id="qeSingleImgPreview" class="w-16 h-16 rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0">
+                ${renderPickerPreviewHtml(qeSingleImageDraft, '🥣')}
+              </div>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <p id="qeSingleImgStatus" class="text-[11px] text-juri-cocoaLight truncate">${getPickerStatusLabel(qeSingleImageDraft)}</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label class="inline-flex items-center gap-1 text-xs font-cute font-semibold px-3.5 py-1.5 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                    <span>📁 เลือกรูปจากคลัง</span>
+                    <input type="file" accept="image/*" onchange="handleQuickSingleImageUpload(event, '🥣')" class="hidden" />
+                  </label>
+                  <button
+                    type="button"
+                    id="qeSingleImgClearBtn"
+                    onclick="clearQuickSingleImage('🥣')"
+                    class="${qeSingleImageDraft ? '' : 'hidden'} text-[11px] px-2.5 py-1.5 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                  >
+                    ลบรูป
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        onSubmit: () => {
+          const type = document.getElementById('qeItemType').value;
+          const status = document.getElementById('qeItemStatus').value;
+          const image = qeSingleImageDraft;
+
+          if (existing) {
+            Object.assign(existing, { type, status, image });
+            showToast('อัปเดตรายการไอดีเรียบร้อยแล้ว');
+          } else {
+            appData.items.unshift({
+              id: `item-${Date.now()}`,
+              type,
+              status,
+              image
+            });
+            showToast('เพิ่มรายการไอดีใหม่เรียบร้อยแล้ว');
+          }
+          saveData();
+          renderItemsGrid();
+          renderAdminItemsList();
+          closeModal('quickEditModal');
+        },
+        onDelete: existing ? () => {
+          openConfirm('ลบรายการไอดี?', 'ต้องการลบการ์ดไอดีนี้ใช่ไหมคะ?', () => {
+            appData.items = appData.items.filter((i) => i.id !== existing.id);
+            saveData();
+            renderItemsGrid();
+            renderAdminItemsList();
+            closeModal('quickEditModal');
+            showToast('ลบรายการไอดีเรียบร้อยแล้ว');
+          });
+        } : null,
+        deleteLabel: 'ลบไอดีนี้'
+      });
+    }
+
+    function openQuickAddContact() {
+      openQuickEditContactItem(null);
+    }
+
+    function openQuickEditContactItem(contactId) {
+      const existing = contactId ? (appData.contacts || []).find((c) => c.id === contactId) : null;
+      const curType = existing ? existing.type : 'line';
+      openQuickEditModal({
+        title: existing ? `แก้ไขช่องทาง: ${existing.name}` : '+ เพิ่มช่องทางการติดต่อ',
+        fieldsHtml: `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ชื่อปุ่ม *</label>
+              <input id="qeCtName" type="text" required value="${escapeHtml(existing ? existing.name : '')}" placeholder="เช่น LINE / Facebook" class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#EAD4DF] focus:outline-none focus:border-[#E59BB9]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-juri-cocoa mb-1">ไอคอน</label>
+              <select id="qeCtType" class="w-full text-sm px-3 py-2.5 rounded-2xl bg-white border border-[#EAD4DF]">
+                <option value="line" ${curType === 'line' ? 'selected' : ''}>LINE</option>
+                <option value="facebook" ${curType === 'facebook' ? 'selected' : ''}>Facebook</option>
+                <option value="instagram" ${curType === 'instagram' ? 'selected' : ''}>Instagram</option>
+                <option value="tiktok" ${curType === 'tiktok' ? 'selected' : ''}>TikTok</option>
+                <option value="link" ${curType === 'link' ? 'selected' : ''}>ลิงก์ทั่วไป</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-juri-cocoa mb-1">ลิงก์ช่องทางติดต่อ (URL) *</label>
+            <input id="qeCtValue" type="url" required value="${escapeHtml(existing ? existing.value : '')}" placeholder="เช่น https://line.me/ti/p/~yourid หรือ https://facebook.com/..." class="w-full text-sm px-3.5 py-2.5 rounded-2xl bg-white border border-[#EAD4DF] focus:outline-none focus:border-[#E59BB9]" />
+          </div>
+        `,
+        onSubmit: () => {
+          const name = document.getElementById('qeCtName').value.trim();
+          const type = document.getElementById('qeCtType').value;
+          const rawValue = document.getElementById('qeCtValue').value.trim();
+          const value = normalizeContactUrl(rawValue);
+          if (!name || !value) {
+            showToast('กรุณากรอกชื่อปุ่มและลิงก์ (https://...) ให้ถูกต้องค่ะ');
+            return;
+          }
+          if (existing) {
+            existing.name = name;
+            existing.type = type;
+            existing.value = value;
+            showToast('อัปเดตช่องทางการติดต่อเรียบร้อยแล้ว');
+          } else {
+            appData.contacts.push({
+              id: `ct-${Date.now()}`,
+              name,
+              type,
+              value
+            });
+            showToast('เพิ่มช่องทางการติดต่อใหม่เรียบร้อยแล้ว');
+          }
+          saveData();
+          renderContacts();
+          renderAdminContactsForm();
+          closeModal('quickEditModal');
+        },
+        onDelete: existing ? () => {
+          openConfirm('ลบช่องทางติดต่อ?', `ต้องการลบปุ่ม "${existing.name}" ใช่ไหมคะ?`, () => {
+            appData.contacts = appData.contacts.filter((c) => c.id !== existing.id);
+            saveData();
+            renderContacts();
+            renderAdminContactsForm();
+            closeModal('quickEditModal');
+            showToast(`ลบช่องทาง "${existing.name}" แล้ว`);
+          });
+        } : null,
+        deleteLabel: 'ลบช่องทางนี้'
+      });
+    }
+
+    // =========================================================
+    // ระบบแผ่นเสียงซีดี + เพลงพื้นหลัง Music Box (แตะหน้าจอเล่นอัตโนมัติ)
+    // =========================================================
+    function playSoftMusicBoxNote(freq) {
+      if (!audioCtx || !isMusicPlaying) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.55);
+      } catch (err) {
+        // ข้ามหาก AudioContext ยังไม่พร้อม
+      }
+    }
+
+    function updateMusicButtonUI() {
+      const btn = document.getElementById('musicDiscBtn');
+      const dot = document.getElementById('musicStatusDot');
+      if (!btn || !dot) return;
+      btn.classList.toggle('is-playing', isMusicPlaying);
+      btn.setAttribute('aria-pressed', isMusicPlaying ? 'true' : 'false');
+      dot.textContent = isMusicPlaying ? '♪' : '✕';
+      dot.classList.toggle('text-[#B863B6]', isMusicPlaying);
+      dot.classList.toggle('text-juri-cocoaLight/60', !isMusicPlaying);
+    }
+
+    function startBackgroundMusic() {
+      if (isMusicPlaying) return;
+      try {
+        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCls) return;
+        if (!audioCtx) audioCtx = new AudioContextCls();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isMusicPlaying = true;
+        updateMusicButtonUI();
+
+        playSoftMusicBoxNote(MUSIC_BOX_MELODY[musicStepIdx % MUSIC_BOX_MELODY.length]);
+        musicStepIdx += 1;
+
+        musicLoopTimer = setInterval(() => {
+          if (!isMusicPlaying) return;
+          playSoftMusicBoxNote(MUSIC_BOX_MELODY[musicStepIdx % MUSIC_BOX_MELODY.length]);
+          musicStepIdx += 1;
+        }, 560);
+      } catch (err) {
+        isMusicPlaying = false;
+        updateMusicButtonUI();
+      }
+    }
+
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      if (musicLoopTimer) {
+        clearInterval(musicLoopTimer);
+        musicLoopTimer = null;
+      }
+      updateMusicButtonUI();
+    }
+
+    function toggleBackgroundMusic() {
+      if (isMusicPlaying) {
+        stopBackgroundMusic();
+      } else {
+        startBackgroundMusic();
+      }
+    }
+
+    function initBackgroundMusic() {
+      const btn = document.getElementById('musicDiscBtn');
+      if (btn) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBackgroundMusic();
+        });
+      }
+
+      // แตะหน้าจอครั้งแรกเล่นเพลงและหมุนแผ่นซีดีอัตโนมัติ
+      const autoStartOnFirstTap = (e) => {
+        document.removeEventListener('pointerdown', autoStartOnFirstTap);
+        if (e.target && e.target.closest && e.target.closest('#musicDiscBtn')) return;
+        if (!isMusicPlaying) {
+          startBackgroundMusic();
+        }
+      };
+
+      document.addEventListener('pointerdown', autoStartOnFirstTap, { passive: true });
+      updateMusicButtonUI();
+    }
+
+    // =========================================================
+    // การสลับแท็บเมนูหลักด้านล่าง
+    // =========================================================
+    function updateBottomNavUI() {
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === activeTab;
+        btn.className = isActive
+          ? 'nav-tab-btn font-cute font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all bg-[#F2BBE0] text-[#473152] shadow-xs'
+          : 'nav-tab-btn font-cute font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 rounded-full transition-all text-juri-cocoaLight hover:text-juri-cocoaDark hover:bg-[#FAF0FA]';
+      });
+    }
+
+    function switchMainTab(tab) {
+      activeTab = tab;
+      const homeEl = document.getElementById('homeSectionsContainer');
+      const catalogEl = document.getElementById('idCatalogSection');
+
+      if (tab === 'home') {
+        if (homeEl) homeEl.classList.remove('hidden');
+        if (catalogEl) catalogEl.classList.add('hidden');
+        renderHomeSections();
+      } else {
+        if (homeEl) homeEl.classList.add('hidden');
+        if (catalogEl) catalogEl.classList.remove('hidden');
+        renderItemsGrid();
+      }
+
+      updateBottomNavUI();
+    }
+
+    // =========================================================
+    // ระบบหลังบ้าน (Admin Modal) — เพิ่ม / แก้ไข / ลบ อย่างอิสระ
+    // =========================================================
+    function openAdminModal(tab = 'items') {
+      switchAdminTab(tab);
+      openModal('adminModal');
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      const map = {
+        items: 'adminTabItems',
+        highlights: 'adminTabHighlights',
+        homeSections: 'adminTabHomeSections',
+        shop: 'adminTabShop'
+      };
+      Object.entries(map).forEach(([key, elId]) => {
+        const el = document.getElementById(elId);
+        if (el) el.classList.toggle('hidden', key !== tab);
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.adminTab === tab;
+        btn.className = isActive
+          ? 'admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap bg-[#F2BBE0] text-[#473152]'
+          : 'admin-tab-btn text-xs sm:text-sm font-cute font-semibold px-4 py-2 rounded-full transition-all whitespace-nowrap bg-[#FAF4FD] text-juri-cocoaLight hover:text-juri-cocoaDark';
+      });
+
+      if (tab === 'items') {
+        renderAdminItemsList();
+        const curImg = document.getElementById('inputItemImage').value;
+        updateSingleImagePickerUI('inputItemImage', 'inputItemImagePreview', 'inputItemImageStatus', 'clearItemImageBtn', curImg, '🥣');
+      }
+      if (tab === 'highlights') renderAdminHighlightsForm();
+      if (tab === 'homeSections') renderAdminHomeSectionsForm();
+      if (tab === 'shop') {
+        populateShopSettingsForm();
+        renderAdminContactsForm();
+      }
+    }
+
+    // --- หลังบ้าน 1: รายการไอดี ---
+    function renderAdminItemsList() {
+      const wrap = document.getElementById('adminItemsList');
+      if (!wrap) return;
+      if (!appData.items || appData.items.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-juri-cocoaLight text-center py-4 bg-white rounded-2xl border border-[#EAD4EE]">ยังไม่มีรายการไอดีในระบบ</p>`;
+        return;
+      }
+
+      wrap.innerHTML = appData.items.map((item, idx) => {
+        const statusInfo = getStatusBadge(item.status);
+        const typeLabel = item.type === 'rent' ? 'รหัสเช่า' : 'ขายรหัส';
+        const hasImg = item.image && item.image.trim() !== '';
+        const imgDesc = hasImg
+          ? (item.image.startsWith('data:') ? `การ์ดไอดีที่ ${idx + 1} (รูปจากคลังภาพ)` : `การ์ดไอดีที่ ${idx + 1} (รูปภาพพร้อมแสดง)`)
+          : `การ์ดไอดีที่ ${idx + 1} (ภาพตัวอย่าง Demo)`;
+        return `
+          <div class="bg-white border border-[#EAD4EE] rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl overflow-hidden bg-juri-cream border border-[#EAD4EE] shrink-0">
+                ${hasImg
+                  ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(statusInfo.text)}" data-code="${escapeHtml(statusInfo.text)}" onerror="handleItemImgError(this)" class="w-full h-full object-cover" />`
+                  : `<div class="demo-placeholder w-full h-full flex items-center justify-center text-sm">🥣</div>`}
+              </div>
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-cute font-semibold px-2.5 py-0.5 rounded-full border ${statusInfo.cls}">${statusInfo.text}</span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-juri-sky text-juri-cocoa">${typeLabel}</span>
+                </div>
+                <p class="text-[11px] text-juri-cocoaLight truncate">
+                  ${imgDesc}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="toggleItemStatus('${escapeHtml(item.id)}')"
+                class="text-xs px-3 py-1.5 rounded-full bg-[#FAF0FD] hover:bg-[#EFE0F9] text-juri-cocoa border border-[#E4CEF0] transition-colors"
+              >
+                สลับป้ายแท็ก
+              </button>
+              <button
+                type="button"
+                onclick="startEditItem('${escapeHtml(item.id)}')"
+                class="text-xs px-3 py-1.5 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark transition-colors"
+              >
+                แก้ไข
+              </button>
+              <button
+                type="button"
+                onclick="deleteItem('${escapeHtml(item.id)}')"
+                class="text-xs px-3 py-1.5 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+              >
+                ลบ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startEditItem(itemId) {
+      const item = appData.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('inputItemType').value = item.type === 'sell' ? 'sell' : 'rent';
+      document.getElementById('inputItemStatus').value = item.status === 'new' ? 'new' : 'recommended';
+      updateSingleImagePickerUI('inputItemImage', 'inputItemImagePreview', 'inputItemImageStatus', 'clearItemImageBtn', item.image || '', '🥣');
+
+      const typeLabel = item.type === 'sell' ? 'ขายรหัส' : 'รหัสเช่า';
+      document.getElementById('itemFormTitle').textContent = `กำลังแก้ไขการ์ด (${typeLabel} • ${getStatusBadge(item.status).text})`;
+      document.getElementById('saveItemBtn').textContent = 'อัปเดตรายการ';
+      document.getElementById('cancelEditItemBtn').classList.remove('hidden');
+      document.getElementById('itemForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetItemForm() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('editItemId').value = '';
+      updateSingleImagePickerUI('inputItemImage', 'inputItemImagePreview', 'inputItemImageStatus', 'clearItemImageBtn', '', '🥣');
+      document.getElementById('itemFormTitle').textContent = '+ เพิ่มรายการไอดีใหม่';
+      document.getElementById('saveItemBtn').textContent = 'บันทึกรายการ';
+      document.getElementById('cancelEditItemBtn').classList.add('hidden');
+    }
+
+    function toggleItemStatus(itemId) {
+      const item = appData.items.find((i) => i.id === itemId);
+      if (!item) return;
+      item.status = item.status === 'recommended' ? 'new' : 'recommended';
+      saveData();
+      renderAdminItemsList();
+      renderItemsGrid();
+      showToast(`เปลี่ยนป้ายแท็กเป็น "${getStatusBadge(item.status).text}" เรียบร้อยแล้ว`);
+    }
+
+    // --- หลังบ้าน 2: จัดการไฮไลท์ (เพิ่ม/ลบ และนำเข้ารูปจากคลังได้อิสระ) ---
+    function syncAdminHighlightsDraft() {
+      const cards = document.querySelectorAll('#adminHighlightsList [data-hl-index]');
+      cards.forEach((card) => {
+        const idx = Number(card.dataset.hlIndex);
+        if (!appData.highlights[idx]) return;
+        appData.highlights[idx].label = card.querySelector('.hl-label-input').value.trim() || `ไฮไลท์ ${idx + 1}`;
+        appData.highlights[idx].icon = card.querySelector('.hl-icon-input').value.trim() || '🎀';
+      });
+    }
+
+    function renderAdminHighlightsForm() {
+      const wrap = document.getElementById('adminHighlightsList');
+      if (!wrap) return;
+      if (appData.highlights.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-juri-cocoaLight text-center py-4 bg-white rounded-2xl border border-[#EAD4EE]">ยังไม่มีไฮไลท์ กด "+ เพิ่มไฮไลท์ใหม่" ด้านบนเพื่อสร้างได้เลยค่ะ</p>`;
+        return;
+      }
+
+      wrap.innerHTML = appData.highlights.map((hl, idx) => {
+        const slides = Array.isArray(hl.slides) ? hl.slides : [];
+        const slideThumbsHtml = slides.map((s, sIdx) => `
+          <div class="relative w-14 h-14 rounded-xl overflow-hidden bg-juri-cream border border-[#EBD5EF] shrink-0">
+            ${renderPickerPreviewHtml(s.image, hl.icon || '🎀')}
+            <button
+              type="button"
+              onclick="removeAdminHighlightSlide(${idx}, ${sIdx})"
+              aria-label="ลบรูปสไลด์นี้"
+              class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#473152]/85 hover:bg-[#473152] text-white text-[9px] flex items-center justify-center"
+            >
+              ✕
+            </button>
+          </div>
+        `).join('');
+
+        return `
+          <div data-hl-index="${idx}" class="bg-white border border-[#EAD4EE] rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-cute font-bold text-xs text-juri-cocoaDark">ไฮไลท์ที่ ${idx + 1}</span>
+              <button
+                type="button"
+                onclick="deleteAdminHighlightSlot(${idx})"
+                class="text-[11px] px-2.5 py-1 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+              >
+                ลบไฮไลท์นี้
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] text-juri-cocoaLight mb-0.5">ชื่อไฮไลท์</label>
+                <input type="text" value="${escapeHtml(hl.label)}" class="hl-label-input w-full text-xs px-3 py-2 rounded-xl bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-juri-cocoaLight mb-0.5">อีโมจิ</label>
+                <input type="text" value="${escapeHtml(hl.icon || '🎀')}" class="hl-icon-input w-full text-xs text-center px-3 py-2 rounded-xl bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+              </div>
+            </div>
+
+            <!-- รูปปกวงกลม (นำเข้าจากคลัง) -->
+            <div class="flex items-center gap-2.5 bg-[#FAF4FD] p-2 rounded-xl border border-[#EFE0F4]">
+              <div class="w-11 h-11 rounded-full overflow-hidden bg-white border border-[#EBD5EF] shrink-0">
+                ${renderPickerPreviewHtml(hl.coverImage, hl.icon || '🎀')}
+              </div>
+              <div class="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
+                <label class="inline-flex items-center gap-1 text-[11px] font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                  <span>📁 เลือกรูปปกจากคลัง</span>
+                  <input type="file" accept="image/*" onchange="handleAdminHighlightCoverUpload(event, ${idx})" class="hidden" />
+                </label>
+                ${hl.coverImage ? `
+                  <button
+                    type="button"
+                    onclick="clearAdminHighlightCover(${idx})"
+                    class="text-[11px] px-2.5 py-1 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+                  >
+                    ลบรูปปก
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- รูปสไลด์ด้านใน (นำเข้าจากคลังได้หลายรูป) -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] text-juri-cocoaLight">รูปสไลด์ด้านใน (${slides.length} รูป)</span>
+                <label class="inline-flex items-center gap-1 text-[11px] font-cute font-semibold px-3 py-1 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors">
+                  <span>+ นำเข้ารูปสไลด์จากคลัง</span>
+                  <input type="file" accept="image/*" multiple onchange="handleAdminHighlightSlidesUpload(event, ${idx})" class="hidden" />
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${slides.length > 0 ? slideThumbsHtml : `<span class="text-[11px] text-juri-cocoaLight/80">ยังไม่มีรูปสไลด์</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleAdminHighlightCoverUpload(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file || !appData.highlights[idx]) return;
+      syncAdminHighlightsDraft();
+      try {
+        appData.highlights[idx].coverImage = await processGalleryImageFile(file, 600, 0.8);
+        saveData();
+        renderHighlights();
+        renderAdminHighlightsForm();
+        showToast('เปลี่ยนรูปปกไฮไลท์จากคลังแล้ว');
+      } catch (err) {
+        showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+      }
+    }
+
+    function clearAdminHighlightCover(idx) {
+      if (!appData.highlights[idx]) return;
+      syncAdminHighlightsDraft();
+      appData.highlights[idx].coverImage = '';
+      saveData();
+      renderHighlights();
+      renderAdminHighlightsForm();
+    }
+
+    async function handleAdminHighlightSlidesUpload(event, idx) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0 || !appData.highlights[idx]) return;
+      syncAdminHighlightsDraft();
+      if (!Array.isArray(appData.highlights[idx].slides)) appData.highlights[idx].slides = [];
+      let added = 0;
+      for (const file of files) {
+        try {
+          const dataUrl = await processGalleryImageFile(file, 900, 0.78);
+          appData.highlights[idx].slides.push({ image: dataUrl, caption: '' });
+          added += 1;
+        } catch (err) {
+          // ข้ามไฟล์ที่ไม่ใช่รูป
+        }
+      }
+      if (added > 0) {
+        saveData();
+        renderHighlights();
+        renderAdminHighlightsForm();
+        showToast(`เพิ่มรูปสไลด์จากคลัง ${added} รูปเรียบร้อยแล้ว`);
+      }
+    }
+
+    function removeAdminHighlightSlide(idx, sIdx) {
+      if (!appData.highlights[idx] || !Array.isArray(appData.highlights[idx].slides)) return;
+      syncAdminHighlightsDraft();
+      appData.highlights[idx].slides.splice(sIdx, 1);
+      saveData();
+      renderHighlights();
+      renderAdminHighlightsForm();
+    }
+
+    function addAdminHighlightSlot() {
+      syncAdminHighlightsDraft();
+      appData.highlights.push({
+        id: `hl-${Date.now()}`,
+        label: 'ไฮไลท์ใหม่',
+        icon: '✨',
+        coverImage: '',
+        slides: [],
+        ringClass: HIGHLIGHT_RING_PALETTE[appData.highlights.length % HIGHLIGHT_RING_PALETTE.length]
+      });
+      renderAdminHighlightsForm();
+    }
+
+    function deleteAdminHighlightSlot(idx) {
+      syncAdminHighlightsDraft();
+      appData.highlights.splice(idx, 1);
+      saveData();
+      renderHighlights();
+      renderAdminHighlightsForm();
+      showToast('ลบไฮไลท์เรียบร้อยแล้ว');
+    }
+
+    // --- หลังบ้าน 3: จัดการหัวข้อและรูปหน้าหลัก (เพิ่ม/ลบ และนำเข้ารูปจากคลังได้อิสระ) ---
+    function syncAdminHomeSectionsDraft() {
+      const secCards = document.querySelectorAll('#adminHomeSectionsList [data-sec-index]');
+      secCards.forEach((card) => {
+        const secIdx = Number(card.dataset.secIndex);
+        const sec = appData.homeSections[secIdx];
+        if (!sec) return;
+        sec.title = card.querySelector('.sec-title-input').value.trim() || 'หัวข้อใหม่';
+        sec.subtitle = card.querySelector('.sec-sub-input').value.trim();
+        const imgRows = card.querySelectorAll('[data-img-index]');
+        imgRows.forEach((row) => {
+          const imgIdx = Number(row.dataset.imgIndex);
+          if (sec.images[imgIdx]) {
+            sec.images[imgIdx].label = row.querySelector('.sec-img-label').value.trim() || sec.title;
+          }
+        });
+      });
+    }
+
+    function renderAdminHomeSectionsForm() {
+      const wrap = document.getElementById('adminHomeSectionsList');
+      if (!wrap) return;
+      if (appData.homeSections.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-juri-cocoaLight text-center py-4 bg-white rounded-2xl border border-[#EAD4EE]">ยังไม่มีหัวข้อหน้าหลัก กด "+ เพิ่มหัวข้อใหม่" ด้านบนเพื่อสร้างได้เลยค่ะ</p>`;
+        return;
+      }
+
+      wrap.innerHTML = appData.homeSections.map((sec, secIdx) => `
+        <div data-sec-index="${secIdx}" class="bg-white border border-[#EAD4EE] rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-cute font-bold text-xs text-juri-cocoaDark">หัวข้อที่ ${secIdx + 1}</span>
+            <button
+              type="button"
+              onclick="deleteAdminHomeSection(${secIdx})"
+              class="text-[11px] px-2.5 py-1 rounded-full bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] transition-colors"
+            >
+              ลบหัวข้อนี้
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-juri-cocoaLight mb-0.5">ชื่อหัวข้อ</label>
+              <input type="text" value="${escapeHtml(sec.title)}" class="sec-title-input w-full text-xs px-3 py-2 rounded-xl bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-juri-cocoaLight mb-0.5">ข้อความกำกับ (ไม่บังคับ)</label>
+              <input type="text" value="${escapeHtml(sec.subtitle || '')}" class="sec-sub-input w-full text-xs px-3 py-2 rounded-xl bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium text-juri-cocoa">รูปภาพในหัวข้อนี้ (${(sec.images || []).length} รูป)</span>
+              <button
+                type="button"
+                onclick="addAdminHomeImage(${secIdx})"
+                class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark transition-colors"
+              >
+                + เพิ่มช่องรูป
+              </button>
+            </div>
+            ${(sec.images || []).map((imgObj, imgIdx) => `
+              <div data-img-index="${imgIdx}" class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-[#FAF4FD] p-2 rounded-xl border border-[#EFE0F4]">
+                <div class="w-11 h-11 rounded-lg overflow-hidden bg-white border border-[#EBD5EF] shrink-0">
+                  ${renderPickerPreviewHtml(imgObj.url, '🍮')}
+                </div>
+                <input type="text" value="${escapeHtml(imgObj.label || '')}" placeholder="ชื่อรูป" class="sec-img-label flex-1 min-w-[110px] text-xs px-2.5 py-1.5 rounded-lg bg-white border border-[#E5CCE9]" />
+                <label class="inline-flex items-center gap-1 text-[11px] font-cute font-semibold px-3 py-1.5 rounded-lg bg-[#F1E4FC] hover:bg-[#E4CEFA] text-juri-cocoaDark cursor-pointer transition-colors shrink-0">
+                  <span>📁 เลือกรูปจากคลัง</span>
+                  <input type="file" accept="image/*" onchange="handleAdminHomeImageUpload(event, ${secIdx}, ${imgIdx})" class="hidden" />
+                </label>
+                <button
+                  type="button"
+                  onclick="deleteAdminHomeImage(${secIdx}, ${imgIdx})"
+                  class="w-7 h-7 rounded-lg bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] text-xs flex items-center justify-center shrink-0"
+                  aria-label="ลบรูปนี้"
+                >
+                  ✕
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function handleAdminHomeImageUpload(event, secIdx, imgIdx) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file || !appData.homeSections[secIdx] || !appData.homeSections[secIdx].images[imgIdx]) return;
+      syncAdminHomeSectionsDraft();
+      try {
+        appData.homeSections[secIdx].images[imgIdx].url = await processGalleryImageFile(file, 900, 0.78);
+        saveData();
+        renderHomeSections();
+        renderAdminHomeSectionsForm();
+        showToast('นำเข้ารูปภาพหน้าหลักจากคลังเรียบร้อยแล้ว');
+      } catch (err) {
+        showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+      }
+    }
+
+    function deleteItem(itemId) {
+      const item = appData.items.find((i) => i.id === itemId);
+      if (!item) return;
+      const typeLabel = item.type === 'sell' ? 'ขายรหัส' : 'รหัสเช่า';
+      openConfirm(
+        'ลบรายการไอดี?',
+        `ต้องการลบการ์ดไอดี (${typeLabel} • ${getStatusBadge(item.status).text}) ออกจากระบบ Demo ใช่ไหมคะ?`,
+        () => {
+          appData.items = appData.items.filter((i) => i.id !== itemId);
+          if (document.getElementById('editItemId').value === itemId) {
+            resetItemForm();
+          }
+          saveData();
+          renderAdminItemsList();
+          renderItemsGrid();
+          showToast('ลบรายการไอดีเรียบร้อยแล้ว');
+        }
+      );
+    }
+
+    function addAdminHomeSection() {
+      syncAdminHomeSectionsDraft();
+      appData.homeSections.push({
+        id: `sec-${Date.now()}`,
+        title: 'หัวข้อใหม่',
+        subtitle: '',
+        images: [
+          { label: 'รูปที่ 1', url: '' },
+          { label: 'รูปที่ 2', url: '' }
+        ]
+      });
+      renderAdminHomeSectionsForm();
+    }
+
+    function deleteAdminHomeSection(secIdx) {
+      syncAdminHomeSectionsDraft();
+      appData.homeSections.splice(secIdx, 1);
+      saveData();
+      renderHomeSections();
+      renderAdminHomeSectionsForm();
+      showToast('ลบหัวข้อหน้าหลักแล้ว');
+    }
+
+    function addAdminHomeImage(secIdx) {
+      syncAdminHomeSectionsDraft();
+      if (!appData.homeSections[secIdx]) return;
+      const imgs = appData.homeSections[secIdx].images;
+      imgs.push({ label: `รูปที่ ${imgs.length + 1}`, url: '' });
+      renderAdminHomeSectionsForm();
+    }
+
+    function deleteAdminHomeImage(secIdx, imgIdx) {
+      syncAdminHomeSectionsDraft();
+      if (!appData.homeSections[secIdx]) return;
+      appData.homeSections[secIdx].images.splice(imgIdx, 1);
+      saveData();
+      renderHomeSections();
+      renderAdminHomeSectionsForm();
+    }
+
+    // --- หลังบ้าน 4: ตั้งค่าร้าน & ช่องทางติดต่อ (เพิ่ม/ลบอิสระ) ---
+    function populateShopSettingsForm() {
+      document.getElementById('inputShopName').value = appData.shop.name || '';
+      document.getElementById('inputShopSlogan').value = appData.shop.slogan || '';
+      updateSingleImagePickerUI('inputShopLogo', 'inputShopLogoPreview', 'inputShopLogoStatus', null, appData.shop.logo || '', '🖼️');
+      updateSingleImagePickerUI('inputShopBanner', 'inputShopBannerPreview', 'inputShopBannerStatus', null, appData.shop.banner || '', '🖼️');
+      document.getElementById('inputShopContact').value = appData.shop.contact || '';
+      document.getElementById('inputRentMoreUrl').value = appData.shop.rentMoreUrl || '';
+      document.getElementById('inputSellMoreUrl').value = appData.shop.sellMoreUrl || '';
+    }
+
+    function syncAdminContactsDraft() {
+      const rows = document.querySelectorAll('#adminContactsList [data-ct-index]');
+      rows.forEach((row) => {
+        const idx = Number(row.dataset.ctIndex);
+        if (!appData.contacts[idx]) return;
+        appData.contacts[idx].name = row.querySelector('.ct-name-input').value.trim() || 'ติดต่อ';
+        appData.contacts[idx].type = row.querySelector('.ct-type-input').value;
+        const rawVal = row.querySelector('.ct-value-input').value.trim();
+        appData.contacts[idx].value = normalizeContactUrl(rawVal) || rawVal;
+      });
+    }
+
+    function renderAdminContactsForm() {
+      const wrap = document.getElementById('adminContactsList');
+      if (!wrap) return;
+      const list = Array.isArray(appData.contacts) ? appData.contacts : [];
+      if (list.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-juri-cocoaLight text-center py-3 bg-white rounded-xl border border-[#F2DCE6]">ยังไม่มีช่องทางติดต่อ กด "+ เพิ่มช่องทาง" เพื่อเพิ่มปุ่มใหม่</p>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((ct, idx) => `
+        <div data-ct-index="${idx}" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white border border-[#EAD4EE] rounded-xl p-2.5">
+          <div class="sm:col-span-3">
+            <input type="text" value="${escapeHtml(ct.name)}" placeholder="ชื่อปุ่ม" class="ct-name-input w-full text-xs px-2.5 py-2 rounded-lg bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+          <div class="sm:col-span-3">
+            <select class="ct-type-input w-full text-xs px-2 py-2 rounded-lg bg-[#FFFDFE] border border-[#E5CCE9]">
+              <option value="line" ${ct.type === 'line' ? 'selected' : ''}>LINE</option>
+              <option value="facebook" ${ct.type === 'facebook' ? 'selected' : ''}>Facebook</option>
+              <option value="instagram" ${ct.type === 'instagram' ? 'selected' : ''}>Instagram</option>
+              <option value="tiktok" ${ct.type === 'tiktok' ? 'selected' : ''}>TikTok</option>
+              <option value="link" ${ct.type === 'link' ? 'selected' : ''}>ลิงก์ทั่วไป</option>
+            </select>
+          </div>
+          <div class="sm:col-span-5">
+            <input type="url" value="${escapeHtml(ct.value)}" placeholder="ลิงก์ https://..." class="ct-value-input w-full text-xs px-2.5 py-2 rounded-lg bg-[#FFFDFE] border border-[#E5CCE9] focus:outline-none focus:border-[#CC8DD8]" />
+          </div>
+          <div class="sm:col-span-1 flex items-center justify-end">
+            <button
+              type="button"
+              onclick="deleteAdminContactSlot(${idx})"
+              class="w-full sm:w-8 h-8 rounded-lg bg-[#FCE7F4] hover:bg-[#F7CBE7] text-[#A84B82] text-xs flex items-center justify-center"
+              aria-label="ลบช่องทางนี้"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addAdminContactSlot() {
+      syncAdminContactsDraft();
+      appData.contacts.push({
+        id: `ct-${Date.now()}`,
+        name: 'ช่องทางใหม่',
+        type: 'link',
+        value: 'https://'
+      });
+      renderAdminContactsForm();
+    }
+
+    function deleteAdminContactSlot(idx) {
+      syncAdminContactsDraft();
+      appData.contacts.splice(idx, 1);
+      saveData();
+      renderContacts();
+      renderAdminContactsForm();
+      showToast('ลบช่องทางการติดต่อแล้ว');
+    }
+
+    // Render ทุกองค์ประกอบบนหน้าเว็บ
+    function renderAll() {
+      renderShopHeaderAndBanner();
+      renderHighlights();
+      renderContacts();
+      switchMainTab(activeTab);
+    }
+
+    // =========================================================
+    // ผูก Event Listeners ทั้งหมดเมื่อหน้าเว็บโหลดเสร็จ
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // แถบเมนูลอยด้านล่าง
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchMainTab(btn.dataset.tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // แก้ไขชื่อร้านและสโลแกนตรงหน้าเว็บเมื่อพิมพ์เสร็จ
+      const shopNameEl = document.getElementById('shopNameText');
+      if (shopNameEl) {
+        shopNameEl.addEventListener('blur', () => {
+          const val = shopNameEl.textContent.trim();
+          if (val && val !== appData.shop.name) {
+            appData.shop.name = val;
+            saveData();
+            renderShopHeaderAndBanner();
+            showToast('อัปเดตชื่อร้านแล้ว');
+          } else if (!val) {
+            shopNameEl.textContent = appData.shop.name;
+          }
+        });
+        shopNameEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            shopNameEl.blur();
+          }
+        });
+      }
+
+      const shopSloganEl = document.getElementById('shopSloganText');
+      if (shopSloganEl) {
+        shopSloganEl.addEventListener('blur', () => {
+          const val = shopSloganEl.textContent.trim();
+          if (val && val !== appData.shop.slogan) {
+            appData.shop.slogan = val;
+            saveData();
+            showToast('อัปเดตสโลแกนร้านแล้ว');
+          } else if (!val) {
+            shopSloganEl.textContent = appData.shop.slogan;
+          }
+        });
+        shopSloganEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            shopSloganEl.blur();
+          }
+        });
+      }
+
+      // เปิดระบบหลังบ้านจากปุ่มด้านล่าง
+      const openAdminBtn = document.getElementById('openAdminBtn');
+      if (openAdminBtn) {
+        openAdminBtn.addEventListener('click', () => {
+          openAdminModal('items');
+        });
+      }
+
+      // สลับแท็บในระบบหลังบ้าน
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      // ยกเลิกการแก้ไขไอดี
+      document.getElementById('cancelEditItemBtn').addEventListener('click', resetItemForm);
+
+      // นำเข้ารูปภาพไอดีจากคลังในฟอร์มหลังบ้าน
+      document.getElementById('inputItemImageFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const dataUrl = await processGalleryImageFile(file, 900, 0.78);
+          updateSingleImagePickerUI('inputItemImage', 'inputItemImagePreview', 'inputItemImageStatus', 'clearItemImageBtn', dataUrl, '🥣');
+          showToast('นำเข้ารูปไอดีจากคลังเรียบร้อยแล้ว');
+        } catch (err) {
+          showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+        }
+      });
+
+      document.getElementById('clearItemImageBtn').addEventListener('click', () => {
+        updateSingleImagePickerUI('inputItemImage', 'inputItemImagePreview', 'inputItemImageStatus', 'clearItemImageBtn', '', '🥣');
+      });
+
+      // นำเข้ารูปโลโก้และแบนเนอร์จากคลังในฟอร์มตั้งค่าร้าน
+      document.getElementById('inputShopLogoFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const dataUrl = await processGalleryImageFile(file, 600, 0.82);
+          updateSingleImagePickerUI('inputShopLogo', 'inputShopLogoPreview', 'inputShopLogoStatus', null, dataUrl, '🖼️');
+          showToast('นำเข้ารูปโลโก้จากคลังแล้ว กด "บันทึกข้อมูลร้าน" เพื่อใช้งาน');
+        } catch (err) {
+          showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+        }
+      });
+
+      document.getElementById('inputShopBannerFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const dataUrl = await processGalleryImageFile(file, 1100, 0.8);
+          updateSingleImagePickerUI('inputShopBanner', 'inputShopBannerPreview', 'inputShopBannerStatus', null, dataUrl, '🖼️');
+          showToast('นำเข้ารูปแบนเนอร์จากคลังแล้ว กด "บันทึกข้อมูลร้าน" เพื่อใช้งาน');
+        } catch (err) {
+          showToast(err.message || 'ไม่สามารถนำเข้ารูปได้');
+        }
+      });
+
+      // บันทึกการเพิ่ม/แก้ไขรายการไอดี (มีเฉพาะประเภท, ป้ายแท็ก และรูปจากคลัง)
+      document.getElementById('itemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editItemId').value.trim();
+        const payload = {
+          type: document.getElementById('inputItemType').value,
+          status: document.getElementById('inputItemStatus').value,
+          image: document.getElementById('inputItemImage').value.trim()
+        };
+
+        if (editId) {
+          const idx = appData.items.findIndex((i) => i.id === editId);
+          if (idx !== -1) {
+            appData.items[idx] = { ...appData.items[idx], ...payload };
+            showToast('อัปเดตการ์ดไอดีเรียบร้อยแล้ว');
+          }
+        } else {
+          appData.items.unshift({
+            id: `item-${Date.now()}`,
+            ...payload
+          });
+          showToast('เพิ่มการ์ดไอดีใหม่เรียบร้อยแล้ว');
+        }
+
+        saveData();
+        resetItemForm();
+        renderAdminItemsList();
+        renderItemsGrid();
+      });
+
+      // บันทึกไฮไลท์ทั้งหมดจากหลังบ้าน
+      document.getElementById('saveHighlightsBtn').addEventListener('click', () => {
+        syncAdminHighlightsDraft();
+        saveData();
+        renderHighlights();
+        showToast('บันทึกไฮไลท์ทั้งหมดเรียบร้อยแล้ว');
+      });
+
+      // บันทึกหัวข้อหน้าหลักทั้งหมดจากหลังบ้าน
+      document.getElementById('saveHomeSectionsBtn').addEventListener('click', () => {
+        syncAdminHomeSectionsDraft();
+        saveData();
+        renderHomeSections();
+        showToast('บันทึกหัวข้อหน้าหลักทั้งหมดเรียบร้อยแล้ว');
+      });
+
+      // บันทึกข้อมูลร้านจากหลังบ้าน
+      document.getElementById('shopSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        appData.shop.name = document.getElementById('inputShopName').value.trim() || DEFAULT_DATA.shop.name;
+        appData.shop.slogan = document.getElementById('inputShopSlogan').value.trim() || DEFAULT_DATA.shop.slogan;
+        appData.shop.logo = document.getElementById('inputShopLogo').value.trim() || DEFAULT_DATA.shop.logo;
+        appData.shop.banner = document.getElementById('inputShopBanner').value.trim() || DEFAULT_DATA.shop.banner;
+        appData.shop.contact = document.getElementById('inputShopContact').value.trim();
+        const rawRentMore = document.getElementById('inputRentMoreUrl').value.trim();
+        const rawSellMore = document.getElementById('inputSellMoreUrl').value.trim();
+        appData.shop.rentMoreUrl = normalizeContactUrl(rawRentMore) || rawRentMore;
+        appData.shop.sellMoreUrl = normalizeContactUrl(rawSellMore) || rawSellMore;
+        saveData();
+        renderShopHeaderAndBanner();
+        renderItemsGrid();
+        showToast('บันทึกข้อมูลร้านเรียบร้อยแล้ว');
+      });
+
+      // บันทึกปุ่มช่องทางการติดต่อทั้งหมดจากหลังบ้าน
+      document.getElementById('saveContactsBtn').addEventListener('click', () => {
+        syncAdminContactsDraft();
+        saveData();
+        renderContacts();
+        showToast('บันทึกช่องทางการติดต่อเรียบร้อยแล้ว');
+      });
+
+      // รีเซ็ตข้อมูล Demo เริ่มต้น
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        openConfirm(
+          'รีเซ็ตข้อมูล Demo?',
+          'ข้อมูลที่แก้ไขไว้ทั้งหมดในเบราว์เซอร์จะกลับไปเป็นค่าเริ่มต้น ต้องการดำเนินการต่อใช่ไหมคะ?',
+          () => {
+            appData = cloneData(DEFAULT_DATA);
+            saveData();
+            renderAll();
+            populateShopSettingsForm();
+            renderAdminContactsForm();
+            renderAdminItemsList();
+            renderAdminHighlightsForm();
+            renderAdminHomeSectionsForm();
+            showToast('รีเซ็ตข้อมูล Demo เรียบร้อยแล้ว');
+          }
+        );
+      });
+
+      // ปุ่มยืนยันและยกเลิกใน Confirm Modal
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        confirmCallback = null;
+        closeModal('confirmModal');
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const fn = confirmCallback;
+        confirmCallback = null;
+        closeModal('confirmModal');
+        if (typeof fn === 'function') fn();
+      });
+
+      // ฟอร์มแก้ไขด่วนตรงหน้าเว็บ
+      document.getElementById('quickEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (typeof quickEditSubmitHandler === 'function') {
+          quickEditSubmitHandler();
+        }
+      });
+      document.getElementById('quickEditDeleteBtn').addEventListener('click', () => {
+        if (typeof quickEditDeleteHandler === 'function') {
+          quickEditDeleteHandler();
+        }
+      });
+
+      // คลิกพื้นหลังมืดเพื่อปิด Modal
+      ['highlightModal', 'imageLightboxModal', 'detailModal', 'adminModal', 'confirmModal', 'quickEditModal'].forEach((mId) => {
+        const modal = document.getElementById(mId);
+        if (!modal) return;
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(mId);
+        });
+      });
+
+      // กดปุ่ม Escape เพื่อปิด Modal ที่เปิดอยู่
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const order = ['confirmModal', 'quickEditModal', 'imageLightboxModal', 'highlightModal', 'detailModal', 'adminModal'];
+        for (const mId of order) {
+          const el = document.getElementById(mId);
+          if (el && !el.classList.contains('hidden')) {
+            closeModal(mId);
+            break;
+          }
+        }
+      });
+
+      // เริ่มต้นแสดงผลและระบบแผ่นเสียงซีดี
+      renderAll();
+      initBackgroundMusic();
+    });
+  </script>
+</body>
+</html>
